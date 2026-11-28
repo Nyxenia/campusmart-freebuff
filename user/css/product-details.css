@@ -1,0 +1,502 @@
+[hidden] {
+    display: none !important;
+}
+
+.details-topbar {
+    justify-content: space-between;
+}
+
+.details-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    color: #b94bc4;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.details-back:hover {
+    color: var(--purple-dark);
+    transform: translateX(-2px);
+}
+
+.product-details-content {
+    padding: 28px 42px 32px;
+}
+
+.product-detail-page {
+    width: min(100%, 1000px);
+    margin: 0 auto;
+}
+
+.product-detail-main {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 30px;
+}
+
+.detail-image-frame {
+    width: 100%;
+    aspect-ratio: 1.15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: white;
+}
+
+.detail-image-frame img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+}
+
+.detail-image-frame > .fa-image {
+    color: var(--purple);
+    font-size: 64px;
+}
+
+.product-summary {
+    min-width: 0;
+}
+
+.product-summary h2 {
+    margin-bottom: 12px;
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+.product-summary > p {
+    margin: 3px 0;
+    font-size: 13px;
+}
+
+.detail-price-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px !important;
+}
+
+.detail-price-line strong {
+    font-size: 22px;
+}
+
+.detail-price-line small {
+    font-size: 11px;
+}
+
+.detail-description {
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+.detail-description h3,
+.seller-information h3 {
+    margin-bottom: 5px;
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.detail-description ul {
+    padding-left: 18px;
+    line-height: 1.4;
+}
+
+.seller-information {
+    margin: 28px 0 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: white;
+}
+
+.seller-handle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.seller-handle i {
+    color: #8e55bd;
+}
+
+.seller-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.rating-stars {
+    color: #a42ac4;
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.seller-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.seller-action {
+    min-height: 34px;
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: var(--card-radius);
+    background: var(--purple);
+    color: white;
+    font: inherit;
+    font-size: 11px;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.seller-action:hover {
+    background: var(--purple-dark);
+    transform: translateY(-1px);
+}
+
+.product-not-found {
+    width: min(100%, 460px);
+    margin: 50px auto;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    text-align: center;
+}
+
+.product-not-found p {
+    margin: 12px 0 18px;
+}
+
+.product-details-dialog {
+    width: min(780px, calc(100vw - 32px));
+    max-width: none;
+    max-height: min(86vh, 760px);
+    margin: auto;
+    padding: 0 20px 16px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    color: var(--purple);
+    box-shadow: 0 20px 70px rgba(49, 12, 56, .28);
+}
+
+.product-details-dialog::backdrop {
+    background: rgba(32, 16, 36, .48);
+}
+
+.details-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: white;
+}
+
+.details-modal-header h2 {
+    margin: 0;
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.details-modal-close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--purple);
+    font-size: 18px;
+}
+
+.details-modal-close:hover {
+    background: var(--purple-light);
+    color: var(--purple-dark);
+}
+
+.trade-offer-dialog {
+    width: min(480px, calc(100vw - 32px));
+    max-width: none;
+    max-height: min(88vh, 720px);
+    margin: auto;
+    padding: 0 22px 20px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--purple-dark);
+    box-shadow: 0 20px 70px rgba(49, 12, 56, .28);
+}
+
+.trade-offer-dialog::backdrop {
+    background: rgba(32, 16, 36, .52);
+}
+
+.trade-offer-dialog .details-modal-header {
+    margin-bottom: 18px;
+}
+
+.trade-offer-dialog .trade-offer-form {
+    display: grid;
+    gap: 9px;
+}
+
+.trade-offer-product {
+    margin: 0 0 5px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.trade-offer-form label {
+    margin-top: 5px;
+    color: #57435b;
+    font-size: 12px;
+}
+
+.trade-offer-form input,
+.trade-offer-form select,
+.trade-offer-form textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #e8c9ed;
+    border-radius: 9px;
+    background: #fff;
+    color: #403444;
+    font: inherit;
+    font-size: 13px;
+}
+
+.trade-offer-form textarea {
+    min-height: 96px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.trade-offer-form input:focus,
+.trade-offer-form select:focus,
+.trade-offer-form textarea:focus {
+    border-color: var(--purple);
+    outline: 2px solid rgba(201, 39, 220, .14);
+}
+
+.trade-offer-hint {
+    margin: 3px 0;
+    color: #827486;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.trade-offer-form .trade-offer-error {
+    margin: 3px 0;
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+.trade-offer-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 7px;
+}
+
+.trade-offer-form-actions .seller-action,
+.trade-offer-cancel {
+    min-height: 40px;
+    padding: 10px 16px;
+    border: 1px solid var(--purple);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.trade-offer-form-actions .seller-action {
+    background: var(--purple);
+    color: #fff;
+}
+
+.trade-offer-form-actions .seller-action:hover {
+    background: var(--purple-dark);
+}
+
+.trade-offer-cancel {
+    background: #fff;
+    color: var(--purple-dark);
+}
+
+.trade-offer-cancel:hover {
+    background: var(--purple-light);
+}
+
+.product-details-dialog .product-details-content {
+    padding: 16px 2px 4px;
+}
+
+.product-details-dialog .product-detail-page {
+    width: 100%;
+}
+
+.product-details-dialog .product-detail-main {
+    grid-template-columns: minmax(170px, .7fr) minmax(0, 1.3fr);
+    gap: 20px;
+}
+
+.product-details-dialog .detail-image-frame {
+    max-height: 220px;
+}
+
+.product-details-dialog .product-summary h2 {
+    margin-bottom: 8px;
+    font-size: 21px;
+}
+
+.product-details-dialog .product-summary > p,
+.product-details-dialog .detail-description {
+    font-size: 11px;
+}
+
+.product-details-dialog .detail-price-line {
+    margin-top: 12px !important;
+}
+
+.product-details-dialog .detail-price-line strong {
+    font-size: 19px;
+}
+
+.product-details-dialog .detail-description {
+    margin-top: 10px;
+}
+
+.product-details-dialog .seller-information {
+    margin-top: 14px;
+    padding: 12px;
+}
+
+.product-details-dialog .seller-handle {
+    margin-top: 7px;
+    font-size: 11px;
+}
+
+.product-details-dialog .seller-rating {
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 10px;
+}
+
+.product-details-dialog .rating-stars {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.product-details-dialog .seller-actions {
+    gap: 8px;
+    margin-top: 10px;
+}
+
+@media (min-width: 1000px) {
+    .product-details-content {
+        padding-top: 28px;
+    }
+
+    .seller-information {
+        margin-top: 32px;
+    }
+}
+
+@media (max-width: 800px) {
+    .product-details-content {
+        padding: 28px 20px;
+    }
+
+    .product-detail-main {
+        grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .product-summary h2 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 720px) {
+    .trade-offer-dialog {
+        width: calc(100vw - 24px);
+        max-height: 92vh;
+        padding: 0 14px 16px;
+    }
+    .product-details-dialog {
+        width: calc(100vw - 24px);
+        max-height: 92vh;
+        padding: 0 12px 12px;
+        border-radius: 12px;
+    }
+
+    .product-details-content {
+        padding: 20px 4px;
+    }
+
+    .product-detail-main,
+    .product-details-dialog .product-detail-main {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .detail-image-frame {
+        width: min(100%, 220px);
+        margin: 0 auto;
+    }
+
+    .product-summary,
+    .product-details-dialog .product-summary {
+        padding: 0 4px;
+    }
+
+    .seller-information,
+    .product-details-dialog .seller-information {
+        margin: 22px 0 0;
+        padding: 13px;
+    }
+
+    .seller-actions {
+        gap: 8px;
+    }
+
+    .seller-action {
+        padding: 8px 10px;
+        font-size: 9px;
+    }
+}

@@ -1,0 +1,140 @@
+.settings-topbar-title {
+    margin-right: auto;
+    font-size: 14px;
+}
+
+.settings-home-link {
+    color: var(--purple-dark);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.settings-home-link i {
+    margin-right: 6px;
+}
+
+.settings-page {
+    max-width: 1050px;
+    margin: 38px auto;
+    padding: 0 24px 40px;
+}
+
+.settings-eyebrow,
+.settings-card-eyebrow {
+    color: var(--purple-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.settings-page > h1 {
+    margin-top: 8px;
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 38px;
+    font-weight: 400;
+}
+
+.settings-intro {
+    margin-top: 8px;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.settings-group {
+    margin-top: 28px;
+    overflow: hidden;
+    border: 1px solid var(--soft-border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 8px 24px rgba(80, 22, 88, .05);
+}
+
+.settings-group > h2 {
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--soft-border);
+    color: #38213b;
+    font-size: 16px;
+}
+
+.settings-row {
+    display: flex;
+    width: 100%;
+    min-height: 82px;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    border: 0;
+    border-bottom: 1px solid var(--soft-border);
+    background: var(--white);
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.settings-row:last-of-type {
+    border-bottom: 0;
+}
+
+.settings-row:hover {
+    background: var(--soft-surface);
+}
+
+.settings-icon {
+    display: grid;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+}
+
+.settings-icon-security {
+    background: #fff5df;
+    color: #a76b00;
+}
+
+.settings-row-copy {
+    display: grid;
+    flex: 1;
+    gap: 6px;
+}
+
+.settings-row-copy strong {
+    color: #38213b;
+    font-size: 14px;
+}
+
+.settings-row-copy small,
+.settings-note {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.settings-chevron {
+    color: var(--purple-dark);
+    font-size: 12px;
+}
+
+.settings-note {
+    padding: 12px 20px;
+}
+
+.settings-home-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .settings-page {
+        margin-top: 24px;
+        padding: 0 16px 30px;
+    }
+
+    .settings-row {
+        gap: 12px;
+        padding: 12px 14px;
+    }
+}

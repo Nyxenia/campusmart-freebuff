@@ -1,0 +1,8 @@
+/* Dashboard-only layout refinements. Shared admin styles are in admin.css. */
+.stat-grid {
+    align-items: stretch;
+}
+
+.admin-content > .admin-panel {
+    margin-top: 18px;
+}

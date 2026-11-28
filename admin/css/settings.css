@@ -1,0 +1,127 @@
+.admin-settings-intro {
+    margin: -20px 0 22px;
+    color: var(--admin-muted);
+    font-size: 13px;
+}
+
+.admin-settings-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--admin-purple-dark);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.admin-settings-back:hover {
+    text-decoration: underline;
+}
+
+.admin-settings-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 13px 16px;
+    border: 1px solid #d9c3f1;
+    border-radius: 10px;
+    background: #faf5ff;
+    color: #5f3877;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.admin-settings-notice[hidden] {
+    display: none;
+}
+
+.admin-settings-group {
+    margin-top: 22px;
+    overflow: hidden;
+    border: 1px solid #f7e5f9;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(80, 22, 88, .05);
+}
+
+.admin-settings-group > h2 {
+    margin: 0;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f7e5f9;
+    color: #38213b;
+    font-size: 15px;
+}
+
+.admin-settings-row {
+    display: flex;
+    width: 100%;
+    min-height: 76px;
+    align-items: center;
+    gap: 16px;
+    padding: 13px 20px;
+    border: 0;
+    border-bottom: 1px solid #f7e5f9;
+    background: #fff;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-settings-row:last-of-type {
+    border-bottom: 0;
+}
+
+.admin-settings-row:hover {
+    background: #fdf7fe;
+}
+
+.admin-settings-icon {
+    display: grid;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--admin-soft);
+    color: var(--admin-purple-dark);
+}
+
+.admin-settings-security {
+    background: #fff5df;
+    color: #a76b00;
+}
+
+.admin-settings-copy {
+    display: grid;
+    flex: 1;
+    gap: 6px;
+}
+
+.admin-settings-copy strong {
+    color: #38213b;
+    font-size: 13px;
+}
+
+.admin-settings-copy small,
+.admin-settings-message {
+    color: var(--admin-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.admin-settings-chevron {
+    color: var(--admin-purple-dark);
+    font-size: 11px;
+}
+
+.admin-settings-message {
+    padding: 12px 20px;
+}
+
+@media (max-width: 760px) {
+    .admin-settings-row {
+        gap: 12px;
+        padding: 12px 14px;
+    }
+}

@@ -1,0 +1,14 @@
+<?php
+return [
+    'host' => '127.0.0.1',
+    'database' => 'campusmart_db',
+    'username' => 'root',
+    'password' => '',
+    // Set this to the URL used in the browser, including any subfolder if applicable.
+    'app_url' => 'http://127.0.0.1:8000',
+    // Gmail SMTP: use a Google App Password, not your regular Gmail password.
+    'smtp_username' => 'your-address@gmail.com',
+    'smtp_password' => 'your-16-character-google-app-password',
+    // Gmail requires this to match the authenticated address or an allowed alias.
+    'mail_from' => 'your-address@gmail.com',
+];

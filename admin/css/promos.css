@@ -1,0 +1,8 @@
+/* Promotion cards and editor. Shared admin styles are in admin.css. */
+#promoGrid {
+    padding-top: 12px;
+}
+
+.promo-card h3 {
+    color: var(--admin-purple-dark);
+}

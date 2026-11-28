@@ -1,0 +1,210 @@
+.trade-topbar h2 {
+    color: var(--purple-dark);
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 24px;
+    font-weight: normal;
+    letter-spacing: 0;
+}
+
+.trade-topbar p {
+    margin-top: 5px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.trade-content {
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 42px);
+}
+
+.page-message {
+    margin-bottom: 18px;
+    padding: 13px 16px;
+    border: 1px solid #edb5f3;
+    border-radius: 12px;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    line-height: 1.5;
+}
+
+.trade-tabs {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 2px 16px;
+    border-bottom: 1px solid var(--soft-border);
+    scrollbar-width: thin;
+}
+
+.trade-tab {
+    flex: 0 0 auto;
+    padding: 11px 17px;
+    border: 1px solid #f0c9f4;
+    border-radius: 999px;
+    background: #fff;
+    color: #76517a;
+    font-size: 13px;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.trade-tab:hover,
+.trade-tab.active {
+    border-color: var(--purple);
+    background: var(--purple);
+    color: #fff;
+}
+
+.trade-offer-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 18px;
+    padding-top: 22px;
+}
+
+.trade-offer-card {
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid var(--soft-border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(111, 36, 120, 0.07);
+}
+
+.trade-offer-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.trade-offer-card h3 {
+    color: #39283b;
+    font-size: 18px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.trade-offer-card p {
+    margin: 8px 0;
+    color: #635966;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.trade-offer-card .trade-offer-meta {
+    color: #8a7d8d;
+    font-size: 12px;
+}
+
+.trade-offer-card .trade-offer-message {
+    margin-top: 15px;
+    padding: 12px 14px;
+    border-left: 3px solid #dc73e7;
+    border-radius: 0 10px 10px 0;
+    background: #fdf7fe;
+    color: #594b5c;
+}
+
+.trade-status {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #f1edf2;
+    color: #665b68;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.trade-status-pending { background: #fff3d8; color: #8b5d05; }
+.trade-status-accepted { background: #e7f7ed; color: #277344; }
+.trade-status-declined { background: #fdebed; color: #a34350; }
+.trade-status-completed { background: #eee8ff; color: #6749a2; }
+
+.trade-offer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.trade-offer-actions button,
+.trade-empty .seller-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 9px 14px;
+    border: 1px solid var(--purple);
+    border-radius: 10px;
+    background: var(--purple);
+    color: #fff;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.trade-offer-actions button:hover,
+.trade-empty .seller-action:hover {
+    background: var(--purple-dark);
+    border-color: var(--purple-dark);
+}
+
+.trade-offer-actions .trade-decline {
+    border-color: #e7c9cc;
+    background: #fff;
+    color: #a34350;
+}
+
+.trade-offer-actions .trade-decline:hover {
+    border-color: #a34350;
+    background: #fff5f5;
+    color: #a34350;
+}
+
+.trade-empty {
+    margin-top: 22px;
+    padding: clamp(28px, 6vw, 54px) 20px;
+    border: 1px dashed #e7b6ec;
+    border-radius: 18px;
+    background: #fdfaff;
+    text-align: center;
+}
+
+.trade-empty > i {
+    color: var(--purple);
+    font-size: 34px;
+}
+
+.trade-empty h3 {
+    margin-top: 12px;
+    color: #39283b;
+    font-size: 18px;
+}
+
+.trade-empty p {
+    margin: 8px 0 17px;
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.trade-storage-note {
+    margin-top: 24px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    background: #f8f5f9;
+    color: #817685;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+    .trade-topbar p { max-width: 35ch; font-size: 11px; }
+    .trade-content { padding: 18px 14px 28px; }
+    .trade-tabs { gap: 7px; }
+    .trade-tab { padding: 9px 13px; font-size: 11px; }
+    .trade-offer-list { grid-template-columns: 1fr; gap: 13px; }
+    .trade-offer-card { padding: 17px; }
+}

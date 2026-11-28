@@ -1,0 +1,211 @@
+.cart-button {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 99px;
+    background: #ff405f;
+    color: #fff;
+    font-size: 9px;
+    line-height: 1;
+}
+
+.cart-announcement {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+    max-width: min(360px, calc(100vw - 36px));
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: #fff;
+    color: var(--purple-dark);
+    box-shadow: 0 6px 24px rgba(49, 12, 56, .16);
+    font-size: 11px;
+}
+
+.cart-announcement.is-error {
+    border-color: #e6a3a3;
+    color: #a32637;
+}
+
+.cart-dialog {
+    width: min(600px, calc(100vw - 32px));
+    max-width: none;
+    max-height: min(82vh, 700px);
+    margin: auto;
+    padding: 0 20px 18px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--purple);
+    box-shadow: 0 20px 70px rgba(49, 12, 56, .28);
+}
+
+.cart-dialog::backdrop {
+    background: rgba(32, 16, 36, .48);
+}
+
+.cart-dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+}
+
+.cart-dialog-header h2 {
+    margin: 0;
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.cart-close-button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--purple);
+    font-size: 18px;
+}
+
+.cart-close-button:hover {
+    background: var(--purple-light);
+}
+
+.cart-dialog-content {
+    padding-top: 14px;
+}
+
+.cart-message {
+    margin: 18px 0;
+    color: var(--gray);
+    text-align: center;
+    font-size: 12px;
+}
+
+.cart-items {
+    display: grid;
+    gap: 10px;
+}
+
+.cart-item {
+    min-width: 0;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+}
+
+.cart-item-image {
+    width: 52px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--purple);
+}
+
+.cart-item-image img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+.cart-item-details {
+    min-width: 0;
+}
+
+.cart-item-details h3 {
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+
+.cart-item-details p {
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.cart-remove-button {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--purple-dark);
+    font-size: 10px;
+}
+
+.cart-remove-button:hover {
+    background: var(--purple-light);
+}
+
+.cart-total {
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    text-align: right;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.seller-action[data-cart-add] {
+    border: 1px solid transparent;
+    background: #fff;
+    color: var(--purple-dark);
+    box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.seller-action[data-cart-add]:hover {
+    background: var(--purple-light);
+}
+
+.seller-action[data-cart-add]:disabled {
+    opacity: .7;
+    cursor: default;
+    transform: none;
+}
+
+@media (max-width: 480px) {
+    .cart-dialog {
+        width: calc(100vw - 24px);
+        padding: 0 12px 12px;
+    }
+
+    .cart-item {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .cart-item-image {
+        width: 44px;
+        height: 52px;
+    }
+
+    .cart-remove-button {
+        grid-column: 2;
+        justify-self: start;
+    }
+}

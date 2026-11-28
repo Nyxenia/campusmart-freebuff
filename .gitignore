@@ -1,0 +1,5 @@
+/database/*.sqlite
+/database/*.sqlite-shm
+/database/*.sqlite-wal
+/php/config.local.php
+/node_modules/

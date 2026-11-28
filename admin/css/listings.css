@@ -1,0 +1,8 @@
+/* Listing review controls. Shared admin styles are in admin.css. */
+#allListings .small-button {
+    margin: 2px;
+}
+
+#listingsPanelCount {
+    white-space: nowrap;
+}

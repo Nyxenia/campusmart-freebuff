@@ -1,0 +1,673 @@
+.selling-topbar {
+    gap: 16px;
+}
+
+.selling-page-title {
+    min-width: 0;
+    color: var(--purple);
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 19px;
+}
+
+.selling-topbar .topbar-actions {
+    gap: 16px;
+}
+
+.add-item-button {
+    min-height: 34px;
+    padding: 8px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: var(--card-radius);
+    background: var(--purple);
+    color: white;
+    font-size: 12px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.add-item-button:hover {
+    background: var(--purple-dark);
+    transform: translateY(-1px);
+}
+
+.selling-content {
+    padding: 20px clamp(20px, 4vw, 58px) 28px;
+}
+
+.listing-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: 11px;
+}
+
+.listing-tabs a {
+    color: var(--purple);
+    text-decoration: none;
+}
+
+.listing-tabs a:hover {
+    text-decoration: underline;
+}
+
+.listing-section {
+    margin: 0 0 32px;
+    scroll-margin-top: 20px;
+}
+
+.listing-section h2 {
+    margin: 0 0 12px;
+    color: var(--purple);
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.listing-card-list {
+    display: grid;
+    justify-items: stretch;
+    gap: 18px;
+}
+
+.seller-listing-card {
+    width: 100%;
+    min-height: 0;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: start;
+    gap: 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+}
+
+.seller-listing-image {
+    width: 48px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: #fff;
+    color: var(--purple);
+}
+
+.seller-listing-image img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+.seller-listing-image i {
+    font-size: 22px;
+}
+
+.seller-listing-info {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    column-gap: clamp(12px, 1.5vw, 20px);
+    row-gap: 6px;
+    font-size: clamp(10px, .85vw, 11px);
+}
+
+.seller-listing-name {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    overflow: hidden;
+    color: var(--purple);
+    font-size: clamp(13px, 1vw, 14px);
+    font-weight: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.listing-meta {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+}
+
+.listing-price {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.listing-details {
+    grid-column: 1 / -1;
+}
+
+.listing-status {
+    grid-column: 3;
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    gap: 5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-dot {
+    font-size: 13px;
+}
+
+.status-active {
+    color: #16ad3b;
+}
+
+.status-sold {
+    color: #e33d48;
+}
+
+.listing-card-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 9px;
+    margin-top: 5px;
+}
+
+.listing-action {
+    min-height: 28px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: var(--card-radius);
+    background: var(--purple);
+    color: white;
+    font-size: 10px;
+}
+
+.listing-action:hover {
+    background: var(--purple-dark);
+}
+
+.listing-action.danger-action {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--purple-dark);
+}
+
+.listing-action.danger-action:hover {
+    background: var(--purple-light);
+}
+
+.empty-listings {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed var(--border);
+    border-radius: var(--card-radius);
+    color: var(--gray);
+    font-size: 12px;
+    text-align: center;
+}
+
+.drafts-section {
+    margin-bottom: 0;
+}
+
+.main-content {
+    position: relative;
+}
+
+.add-item-view {
+    position: fixed;
+    inset: 0;
+    width: min(760px, calc(100vw - 32px));
+    max-width: none;
+    max-height: min(90vh, 900px);
+    margin: auto;
+    overflow: auto;
+    padding: 0 23px 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    color: var(--purple);
+    box-shadow: 0 20px 70px rgba(49, 12, 56, .28);
+}
+
+.add-item-view::backdrop {
+    background: rgba(32, 16, 36, .48);
+}
+
+.form-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: white;
+}
+
+.form-topbar h2 {
+    margin: 0 auto 0 10px;
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.form-back-button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+    color: var(--purple);
+    font-size: 18px;
+}
+
+.form-back-button:hover {
+    color: var(--purple-dark);
+    background: var(--purple-light);
+    border-radius: 50%;
+}
+
+.item-form-content {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: 13px 8px 36px;
+}
+
+.form-intro {
+    margin: 0 0 19px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.form-section {
+    margin-bottom: 24px;
+}
+
+.form-section h2 {
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.form-section h2 span {
+    font-size: 10px;
+}
+
+.photo-upload-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    min-height: 72px;
+    padding-left: 22px;
+}
+
+.photo-preview-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.photo-upload-tile {
+    width: 122px;
+    height: 70px;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.photo-preview {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    color: var(--purple);
+    font-size: 11px;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-hint {
+    font-size: 9px;
+}
+
+.photo-count {
+    min-height: 14px;
+    margin: 5px 0 0 22px;
+    color: var(--gray);
+    font-size: 10px;
+}
+
+.photo-upload-row.drag-over .photo-preview {
+    background: var(--purple-light);
+    border-style: dashed;
+}
+
+.field-label {
+    display: block;
+    margin: 0 0 7px;
+    font-size: 12px;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: white;
+    color: var(--purple);
+    font-size: 11px;
+}
+
+.form-control::placeholder {
+    color: #d65ce4;
+    opacity: 1;
+}
+
+.title-control {
+    margin-bottom: 10px;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+.condition-section {
+    margin-top: 29px;
+}
+
+.condition-fieldset,
+.price-fieldset {
+    min-width: 0;
+    border: 0;
+}
+
+.condition-fieldset legend,
+.price-fieldset legend {
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.radio-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-size: 10px;
+}
+
+.radio-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.radio-options input {
+    accent-color: var(--purple);
+}
+
+.price-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 28px;
+    margin-top: 35px;
+}
+
+.price-control {
+    width: 120px;
+}
+
+.price-fieldset .radio-options {
+    gap: 10px 25px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 38px;
+}
+
+.secondary-form-button {
+    min-height: 34px;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: white;
+    color: var(--purple);
+    font-size: 11px;
+}
+
+.secondary-form-button:hover {
+    background: var(--purple-light);
+}
+
+.form-submit-button {
+    min-width: 128px;
+}
+
+@media (min-width: 1000px) {
+    .selling-content {
+        padding: 16px clamp(20px, 4vw, 58px) 28px;
+    }
+
+    .selling-page-title {
+        font-size: 20px;
+    }
+
+    .listing-tabs {
+        margin-left: 0;
+        font-size: 12px;
+    }
+
+    .listing-section {
+        margin-bottom: 32px;
+    }
+
+    .listing-section h2 {
+        margin-left: 0;
+        font-size: 16px;
+    }
+
+    .seller-listing-card {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 800px) {
+    .form-topbar {
+        height: 54px;
+    }
+
+    .seller-listing-info {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .seller-listing-name {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .listing-status {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 10px;
+    }
+
+    .listing-price,
+    .listing-details {
+        grid-column: 1 / -1;
+    }
+
+    .listing-card-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        margin-top: 4px;
+    }
+
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 0;
+    }
+
+    .selling-topbar {
+        height: 55px;
+    }
+
+    .selling-page-title {
+        font-size: 16px;
+    }
+
+    .selling-topbar .topbar-actions {
+        gap: 8px;
+    }
+
+    .add-item-button {
+        min-height: 30px;
+        padding: 6px 9px;
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .selling-content {
+        padding: 20px 14px 24px;
+    }
+
+    .listing-tabs {
+        gap: 7px;
+        margin: 0 0 18px;
+        font-size: 9px;
+    }
+
+    .listing-section {
+        margin-bottom: 30px;
+    }
+
+    .listing-section h2 {
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    .seller-listing-card {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .seller-listing-image {
+        width: 44px;
+        height: 68px;
+    }
+
+    .seller-listing-info {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 8px;
+        row-gap: 5px;
+        font-size: 9px;
+    }
+
+    .seller-listing-name {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 11px;
+    }
+
+    .listing-price,
+    .listing-details {
+        grid-column: 1 / -1;
+    }
+
+    .listing-status {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 9px;
+    }
+
+    .listing-action {
+        min-height: 27px;
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .form-topbar {
+        height: 55px;
+    }
+
+    .item-form-content {
+        padding: 12px 3px 28px;
+    }
+
+    .form-intro {
+        font-size: 10px;
+    }
+
+    .photo-upload-row {
+        gap: 10px;
+        padding-left: 0;
+    }
+
+    .photo-preview-grid {
+        gap: 8px;
+    }
+
+    .photo-upload-tile {
+        width: 88px;
+        height: 58px;
+    }
+
+    .photo-count {
+        margin-left: 4px;
+    }
+
+    .field-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .condition-section {
+        margin-top: 24px;
+    }
+
+    .radio-options {
+        gap: 10px 12px;
+        font-size: 9px;
+    }
+
+    .radio-options label {
+        white-space: normal;
+    }
+
+    .price-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 25px;
+    }
+
+    .form-actions {
+        margin-top: 26px;
+    }
+}

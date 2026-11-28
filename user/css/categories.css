@@ -1,0 +1,267 @@
+body {
+    padding: 12px 0;
+}
+
+.categories-content {
+    padding: 28px 0 32px;
+}
+
+.categories-intro {
+    margin: 0 43px 18px;
+}
+
+.categories-intro h2,
+.category-section .section-title,
+.department-section .section-title {
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.categories-intro h2 {
+    font-family: "Mouse Memoirs", sans-serif;
+    font-size: 24px;
+}
+
+.categories-intro p {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.category-section,
+.department-section {
+    margin: 0 43px 24px;
+}
+
+.category-section .section-title,
+.department-section .section-title {
+    margin: 0 0 20px;
+}
+
+.category-hub-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.category-hub-card {
+    min-width: 0;
+    min-height: 116px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: white;
+    color: var(--purple);
+    text-align: left;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.category-hub-card:hover {
+    background: var(--purple-light);
+    box-shadow: 0 3px 12px rgba(201, 39, 220, 0.12);
+    transform: translateY(-2px);
+}
+
+.hub-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    white-space: nowrap;
+}
+
+.hub-card-heading i {
+    font-size: 18px;
+    color: #a45ce1;
+}
+
+.hub-card-heading strong {
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+}
+
+.hub-count,
+.hub-details {
+    display: block;
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.hub-details {
+    padding-left: 2px;
+}
+
+.department-section {
+    margin-top: 26px;
+    margin-bottom: 0;
+}
+
+.department-section .section-title {
+    margin-bottom: 19px;
+}
+
+.department-hub-list {
+    width: 100%;
+    display: grid;
+    gap: 8px;
+}
+
+.department-hub-card {
+    min-width: 0;
+    min-height: 38px;
+    padding: 5px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: white;
+    color: var(--purple);
+    text-align: left;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.department-hub-card:hover {
+    background: var(--purple-light);
+    border-color: var(--purple);
+}
+
+.department-copy {
+    min-width: 0;
+    display: grid;
+    gap: 1px;
+}
+
+.department-copy strong {
+    overflow: hidden;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.department-copy small {
+    overflow: hidden;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.department-count {
+    flex-shrink: 0;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.department-count i {
+    display: none;
+    margin-left: 3px;
+}
+
+.department-hub-card:hover .department-count i {
+    display: inline;
+}
+
+.category-no-results {
+    margin: 24px 43px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: var(--purple-light);
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 999px) {
+    .category-hub-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .categories-intro,
+    .category-section,
+    .department-section {
+        margin-right: 20px;
+        margin-left: 20px;
+    }
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 0;
+    }
+
+    .categories-content {
+        padding-top: 20px;
+    }
+
+    .categories-intro {
+        margin-right: 5px;
+        margin-left: 5px;
+    }
+
+    .categories-intro h2,
+    .category-section .section-title,
+    .department-section .section-title {
+        font-size: 12px;
+    }
+
+    .categories-intro h2 {
+        font-size: 20px;
+    }
+
+    .categories-intro p {
+        font-size: 11px;
+    }
+
+    .category-section,
+    .department-section {
+        margin-right: 5px;
+        margin-left: 5px;
+    }
+
+    .category-hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .category-hub-card {
+        min-height: 112px;
+        padding: 10px 8px;
+    }
+
+    .hub-card-heading {
+        gap: 5px;
+    }
+
+    .hub-card-heading i {
+        font-size: 15px;
+    }
+
+    .hub-card-heading strong,
+    .hub-count,
+    .hub-details {
+        font-size: 9px;
+    }
+
+    .department-hub-card {
+        padding: 7px 8px;
+    }
+
+    .department-copy strong {
+        font-size: 9px;
+    }
+
+    .department-copy small,
+    .department-count {
+        font-size: 8px;
+    }
+
+    .category-no-results {
+        margin-right: 5px;
+        margin-left: 5px;
+    }
+}

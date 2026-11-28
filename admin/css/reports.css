@@ -1,0 +1,6 @@
+/* Safety report review controls. Shared admin styles are in admin.css. */
+.report-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
