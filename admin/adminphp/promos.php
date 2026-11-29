@@ -16,8 +16,7 @@
                     </div>
                 </header>
                 <div class="admin-content">
-                    <div class="prototype-notice"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Promotions are saved in CampusMart’s database.</span>
-                    </div>
+
                     <div class="admin-status" id="adminStatus" role="status" hidden>
                     </div>
                     <div class="view-heading">

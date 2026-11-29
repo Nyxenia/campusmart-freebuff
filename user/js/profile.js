@@ -86,6 +86,10 @@ document.addEventListener("DOMContentLoaded", async function () {
             window.location.replace("login.php");
             return;
         }
+        if (window.CampusMartAuth.getCurrentRole() === "admin") {
+            window.location.replace("../../admin/adminphp/profile.php");
+            return;
+        }
         originalProfile = await window.CampusMartAuth.getProfile();
         fillForm(originalProfile);
     } catch (error) {

@@ -59,7 +59,7 @@
         </div>
     </main>
 </div>
-<script src="../../shared/js/auth.js"></script>
+<script src="../../shared/js/auth.js?v=remember-me-1"></script>
 <script src="../js/settings.js"></script>
 </body>
 </html>

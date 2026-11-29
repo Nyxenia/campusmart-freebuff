@@ -115,10 +115,7 @@
                             <i class="fa-solid fa-handshake"></i>
                             Make an Offer
                         </button>
-                        <button class="seller-action" id="buyNowBtn" type="button">
-                            <i class="fa-solid fa-bag-shopping"></i>
-                            Buy Now
-                        </button>
+
                         <button class="seller-action" id="addToCartBtn"
                                 type="button" data-cart-add="">
                             <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
@@ -128,9 +125,41 @@
                             <i class="fa-solid fa-flag" aria-hidden="true"></i>
                             Report Listing
                         </button>
+                        <button class="seller-action" id="rateSellerBtn" type="button">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            Rate Seller
+                        </button>
                     </div>
                 </section>
             </section>
+
+            <dialog class="seller-rating-dialog" id="sellerRatingDialog" aria-labelledby="sellerRatingHeading">
+                <header class="details-modal-header">
+                    <h2 id="sellerRatingHeading">Rate <span id="ratingSellerName"></span></h2>
+                    <button class="details-modal-close" id="closeSellerRating" type="button" aria-label="Close rating form">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </header>
+                <form class="trade-offer-form" id="sellerRatingForm">
+                    <p class="seller-rating-hint">How was your experience with this seller?</p>
+                    <div class="star-rating" id="starRating" role="radiogroup" aria-label="Select a rating">
+                        <button type="button" class="star-btn" data-rating="1" aria-label="1 star">★</button>
+                        <button type="button" class="star-btn" data-rating="2" aria-label="2 stars">★</button>
+                        <button type="button" class="star-btn" data-rating="3" aria-label="3 stars">★</button>
+                        <button type="button" class="star-btn" data-rating="4" aria-label="4 stars">★</button>
+                        <button type="button" class="star-btn" data-rating="5" aria-label="5 stars">★</button>
+                    </div>
+                    <input type="hidden" id="selectedRating" name="rating" value="">
+                    <label for="sellerReviewComment">Review (optional)</label>
+                    <textarea id="sellerReviewComment" name="comment" rows="3" maxlength="500" placeholder="Tell other students about this seller..."></textarea>
+                    <p class="page-message seller-rating-error" id="sellerRatingError" role="alert" hidden></p>
+                    <div class="trade-offer-form-actions">
+                        <button class="seller-action" id="submitSellerRating" type="submit">Submit Rating</button>
+                        <button class="trade-offer-cancel" id="cancelSellerRating" type="button">Cancel</button>
+                    </div>
+                    <p class="seller-rating-hint" id="existingRatingHint" hidden>You have already rated this seller.</p>
+                </form>
+            </dialog>
 
             <section class="product-not-found" id="productNotFound" hidden>
                 <h2>Product not found</h2>
@@ -221,6 +250,7 @@
 <script src="../js/product-catalog.js"></script>
 <script src="../js/product-cart.js"></script>
 <script src="../js/product-details.js"></script>
+<script src="../js/seller-ratings.js"></script>
 <script src="../js/trade-offers.js"></script>
 <script src="../js/message-notifications.js"></script>
 </body>

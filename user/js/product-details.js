@@ -67,8 +67,120 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.getElementById("detailPriceNote").textContent =
         "(" + product.priceNote + ")";
     document.getElementById("sellerName").textContent = product.seller;
-    document.getElementById("sellerRating").textContent = product.rating;
-    document.getElementById("sellerTrades").textContent = product.trades;
+
+    const currentUser = window.CampusMartAuth.getCurrentUser();
+    const sellerRating = window.CampusMartSellerRatings.getSellerRating(product.sellerUsername);
+    const ratingDisplay = document.getElementById("sellerRating");
+    const starsDisplay = document.querySelector(".seller-rating .rating-stars");
+
+    if (sellerRating) {
+        ratingDisplay.textContent = sellerRating.average;
+        document.getElementById("sellerTrades").textContent = sellerRating.trades;
+        starsDisplay.textContent = renderStars(Number(sellerRating.average));
+        starsDisplay.setAttribute("aria-label", sellerRating.average + " out of 5 stars");
+    } else {
+        ratingDisplay.textContent = product.rating;
+        document.getElementById("sellerTrades").textContent = product.trades;
+    }
+
+    const rateSellerBtn = document.getElementById("rateSellerBtn");
+    const sellerRatingDialog = document.getElementById("sellerRatingDialog");
+    const ratingSellerName = document.getElementById("ratingSellerName");
+    const starRatingContainer = document.getElementById("starRating");
+    const selectedRatingInput = document.getElementById("selectedRating");
+    const sellerRatingForm = document.getElementById("sellerRatingForm");
+    const sellerRatingError = document.getElementById("sellerRatingError");
+    const existingRatingHint = document.getElementById("existingRatingHint");
+    let selectedRating = 0;
+
+    function renderStars(value) {
+        const full = Math.floor(value);
+        const hasHalf = value % 1 !== 0;
+        let stars = "";
+        for (let i = 1; i <= 5; i++) {
+            if (i <= full) {
+                stars += "★";
+            } else if (hasHalf && i === full + 1) {
+                stars += "½";
+            } else {
+                stars += "☆";
+            }
+        }
+        return stars;
+    }
+
+    function updateStarUI() {
+        starRatingContainer.querySelectorAll(".star-btn").forEach(function (btn) {
+            const r = Number(btn.dataset.rating);
+            if (r <= selectedRating) {
+                btn.classList.add("selected");
+                btn.setAttribute("aria-checked", "true");
+            } else {
+                btn.classList.remove("selected");
+                btn.setAttribute("aria-checked", "false");
+            }
+        });
+        selectedRatingInput.value = selectedRating;
+    }
+
+    if (rateSellerBtn && sellerRatingDialog) {
+        ratingSellerName.textContent = product.seller;
+
+        const alreadyRated = currentUser && window.CampusMartSellerRatings.userHasRated(product.sellerUsername, currentUser);
+        const isSeller = currentUser && currentUser.toLowerCase() === product.sellerUsername.toLowerCase();
+
+        if (alreadyRated || isSeller || !currentUser) {
+            rateSellerBtn.hidden = true;
+        }
+
+        rateSellerBtn.addEventListener("click", function () {
+            if (alreadyRated || isSeller || !currentUser) return;
+            selectedRating = 0;
+            updateStarUI();
+            sellerRatingError.hidden = true;
+            existingRatingHint.hidden = true;
+            sellerRatingDialog.showModal();
+        });
+
+        starRatingContainer.querySelectorAll(".star-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                selectedRating = Number(btn.dataset.rating);
+                updateStarUI();
+            });
+        });
+
+        document.getElementById("closeSellerRating").addEventListener("click", function () {
+            sellerRatingDialog.close();
+        });
+        sellerRatingDialog.addEventListener("click", function (event) {
+            if (event.target === sellerRatingDialog) sellerRatingDialog.close();
+        });
+
+        sellerRatingForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (!selectedRating || selectedRating < 1 || selectedRating > 5) {
+                sellerRatingError.textContent = "Please select a star rating.";
+                sellerRatingError.hidden = false;
+                return;
+            }
+            sellerRatingError.hidden = true;
+            const comment = document.getElementById("sellerReviewComment").value;
+            window.CampusMartSellerRatings.addRating(product.sellerUsername, selectedRating, comment, currentUser);
+            const updated = window.CampusMartSellerRatings.getSellerRating(product.sellerUsername);
+            ratingDisplay.textContent = updated.average;
+            starsDisplay.textContent = renderStars(Number(updated.average));
+            starsDisplay.setAttribute("aria-label", updated.average + " out of 5 stars");
+            document.getElementById("sellerTrades").textContent = updated.trades;
+            sellerRatingForm.reset();
+            selectedRating = 0;
+            updateStarUI();
+            sellerRatingDialog.close();
+        });
+
+        document.getElementById("cancelSellerRating").addEventListener("click", function () {
+            sellerRatingDialog.close();
+        });
+    }
 
     const description = document.getElementById("detailDescription");
     product.description.forEach(function (item) {
@@ -140,11 +252,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             if (!opened) {
                 showMessage("The offer form could not be opened. Please try again.");
             }
-        });
-
-    document.getElementById("buyNowBtn")
-        .addEventListener("click", function () {
-            showMessage("Checkout will be available when payments are connected.");
         });
 
     document.querySelectorAll(".nav-link").forEach(function (link) {

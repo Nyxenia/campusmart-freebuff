@@ -186,50 +186,56 @@ function renderDatabaseProducts(products) {
     grid.replaceChildren(...cards);
 }
 
-window.CampusMartProductsReady = fetch("../../php/api/products.php", {
-    credentials: "same-origin",
-    headers: { Accept: "application/json" }
-})
-    .then(async function (response) {
-        const payload = await response.json();
-        if (!response.ok) {
-            throw new Error(payload.error || "Products could not be loaded.");
-        }
-        return payload.products;
+function fetchAndRenderProducts() {
+    return fetch("../../php/api/products.php", {
+        credentials: "same-origin",
+        headers: { Accept: "application/json" }
     })
-    .then(function (rows) {
-        const products = {};
-        rows.forEach(function (row) {
-            products[String(row.id)] = {
-                id: String(row.id),
-                name: row.name,
-                category: row.category,
-                tag: row.tag || "",
-                condition: row.condition || "",
-                price: Number(row.price),
-                priceNote: row.priceNote || "Fixed Price",
-                image: row.image || "",
-                imageAlt: row.imageAlt || row.name,
-                description: Array.isArray(row.description) ? row.description : [],
-                seller: row.seller,
-                sellerUsername: row.sellerUsername,
-                rating: row.rating || "New",
-                trades: row.trades || "0",
-                department: ""
-            };
+        .then(async function (response) {
+            const payload = await response.json();
+            if (!response.ok) {
+                throw new Error(payload.error || "Products could not be loaded.");
+            }
+            return payload.products;
+        })
+        .then(function (rows) {
+            const products = {};
+            rows.forEach(function (row) {
+                products[String(row.id)] = {
+                    id: String(row.id),
+                    name: row.name,
+                    category: row.category,
+                    tag: row.tag || "",
+                    condition: row.condition || "",
+                    price: Number(row.price),
+                    priceNote: row.priceNote || "Fixed Price",
+                    image: row.image || "",
+                    imageAlt: row.imageAlt || row.name,
+                    description: Array.isArray(row.description) ? row.description : [],
+                    seller: row.seller,
+                    sellerUsername: row.sellerUsername,
+                    rating: row.rating || "New",
+                    trades: row.trades || "0",
+                    department: ""
+                };
+            });
+            window.CampusMartProducts = products;
+            renderDatabaseProducts(Object.values(products));
+            return products;
+        })
+        .catch(function (error) {
+            console.error("CampusMart product database request failed:", error);
+            const message = document.getElementById("pageMessage");
+            if (message) {
+                message.textContent = error instanceof Error
+                    ? error.message + " Showing the sample listings for now."
+                    : "The database could not be reached. Showing sample listings for now.";
+                message.hidden = false;
+            }
+            return fallbackProducts;
         });
-        window.CampusMartProducts = products;
-        renderDatabaseProducts(Object.values(products));
-        return products;
-    })
-    .catch(function (error) {
-        console.error("CampusMart product database request failed:", error);
-        const message = document.getElementById("pageMessage");
-        if (message) {
-            message.textContent = error instanceof Error
-                ? error.message + " Showing the sample listings for now."
-                : "The database could not be reached. Showing sample listings for now.";
-            message.hidden = false;
-        }
-        return fallbackProducts;
-    });
+}
+
+window.CampusMartProductsReady = fetchAndRenderProducts();
+
+window.CampusMartRefreshProducts = fetchAndRenderProducts;

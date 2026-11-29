@@ -465,10 +465,6 @@
                         <i class="fa-solid fa-handshake"></i>
                         Make an Offer
                     </button>
-                    <button class="seller-action" id="buyNowBtn" type="button">
-                        <i class="fa-solid fa-bag-shopping"></i>
-                        Buy Now
-                    </button>
                     <button class="seller-action" id="addToCartBtn"
                             type="button" data-cart-add="">
                         <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>

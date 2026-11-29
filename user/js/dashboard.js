@@ -92,9 +92,11 @@ document.addEventListener("DOMContentLoaded", async function () {
             .trim()
             .toLowerCase();
 
+        const currentCards = document.querySelectorAll(".product-card");
+
         let visibleCount = 0;
 
-        productCards.forEach(function (card) {
+        currentCards.forEach(function (card) {
 
             const name = card.dataset.name.toLowerCase();
             const category = card.dataset.category.toLowerCase();
@@ -351,12 +353,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                 detailMessage.hidden = false;
             }
         };
-        document.getElementById("buyNowBtn").onclick = function () {
-            detailMessage.textContent =
-                "Checkout will be available when payments are connected.";
-            detailMessage.hidden = false;
-        };
-
         productDetailsDialog.showModal();
     }
 
@@ -376,16 +372,44 @@ document.addEventListener("DOMContentLoaded", async function () {
         document.getElementById("detailDescription").replaceChildren();
     });
 
-    productCards.forEach(function (card) {
-        card.addEventListener("click", function (event) {
-            if (event.target.closest(".favorite-button")) {
+    const productGrid = document.getElementById("productGrid");
+    if (productGrid) {
+        productGrid.addEventListener("click", function (event) {
+            const card = event.target.closest(".product-card");
+            if (!card) {
+                return;
+            }
+            const favoriteButton = event.target.closest(".favorite-button");
+            if (favoriteButton) {
+                event.stopPropagation();
+                const productName = card.dataset.name;
+                if (favorites.has(productName)) {
+                    favorites.delete(productName);
+                    showMessage(productName + " removed from favorites.");
+                } else {
+                    favorites.add(productName);
+                    showMessage(productName + " added to favorites.");
+                }
+                localStorage.setItem(
+                    "campusmartFavorites",
+                    JSON.stringify([...favorites])
+                );
+                updateFavoriteButton(
+                    favoriteButton,
+                    favorites.has(productName)
+                );
+                filterProducts();
                 return;
             }
 
             openProductDetails(card);
         });
 
-        card.addEventListener("keydown", function (event) {
+        productGrid.addEventListener("keydown", function (event) {
+            const card = event.target.closest(".product-card");
+            if (!card) {
+                return;
+            }
             if (
                 event.target === card &&
                 (event.key === "Enter" || event.key === " ")
@@ -394,7 +418,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 openProductDetails(card);
             }
         });
-    });
+    }
 
     // ======================================
     // SIDEBAR NAVIGATION
@@ -577,5 +601,12 @@ document.addEventListener("DOMContentLoaded", async function () {
     // ======================================
 
     filterProducts();
+
+    // Refresh products when returning to this tab (e.g. after adding a listing on activesells)
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && window.CampusMartRefreshProducts) {
+            window.CampusMartRefreshProducts();
+        }
+    });
 
 });

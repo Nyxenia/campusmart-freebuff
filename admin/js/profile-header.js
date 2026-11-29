@@ -18,6 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     const image = document.createElement("img");
                     image.src = profile.profilePhoto;
                     image.alt = "Admin profile photo";
+                    image.style.width = "100%";
+                    image.style.height = "100%";
+                    image.style.objectFit = "cover";
+                    image.style.borderRadius = "50%";
                     avatar.appendChild(image);
                 } else {
                     const icon = document.createElement("i");

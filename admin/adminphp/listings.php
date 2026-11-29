@@ -16,8 +16,7 @@
                     </div>
                 </header>
                 <div class="admin-content">
-                    <div class="prototype-notice"><i class="fa-solid fa-circle-info"></i><span>Listings are loaded from MySQL. Pending listings can be approved or rejected.</span>
-                    </div>
+
                     <div class="admin-status" id="adminStatus" role="status" hidden>
                     </div>
                     <div class="view-heading">

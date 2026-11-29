@@ -174,7 +174,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         actions.className = "listing-card-actions";
         if (listing.status === "active") {
             actions.appendChild(makeAction("View Chat", "chat"));
-            actions.appendChild(makeAction("Leave Review for Buyer", "review"));
             actions.appendChild(makeAction("Edit Listing", "edit", true));
             actions.appendChild(makeAction("Mark as Sold", "mark-sold"));
         } else if (listing.status === "sold") {
@@ -395,10 +394,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (action === "chat") {
             window.location.href = "messages.php?sellerProduct=" +
                 encodeURIComponent(currentListing.id);
-            return;
-        }
-        if (action === "review") {
-            showMessage(pageMessage, "Buyer reviews will be available when completed orders are connected.");
             return;
         }
         if (action === "edit") {

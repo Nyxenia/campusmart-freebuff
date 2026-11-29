@@ -14,8 +14,7 @@
                     </div>
                 </header>
                 <div class="admin-content">
-                    <div class="prototype-notice"><i class="fa-solid fa-circle-info"></i><span>Your profile details are saved to your CampusMart admin account.</span>
-                    </div>
+
                     <div class="admin-status" id="profileStatus" role="status" hidden>
                     </div>
                     <div class="view-heading">
@@ -60,6 +59,6 @@
                     </footer>
                 </div>
             </main>
-        </div><script src="../../shared/js/auth.js"></script><script src="../js/profile.js"></script>
+        </div><script src="../../shared/js/auth.js?v=remember-me-1"></script><script src="../js/profile.js"></script>
     </body>
 </html>
