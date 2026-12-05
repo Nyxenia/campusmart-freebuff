@@ -51,10 +51,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 <p>${escapeHtml(report.details)}</p>
                 <div class="report-meta"><span>${escapeHtml(report.reason)}</span>
                     <span>Reported by @${escapeHtml(report.reporter)}</span>
+                    <span>Seller ${report.sellerUsername ? `@${escapeHtml(report.sellerUsername)}` : "unknown"}</span>
                     <span>${escapeHtml(report.createdAt)}</span>
                 </div>
             </div>
             <div class="action-group">
+                ${report.productId ? `<button class="small-button reject" type="button" data-remove-listing="${Number(report.id)}">Remove listing</button>` : ""}
                 <button class="small-button approve" type="button" data-id="${Number(report.id)}" data-status="resolved">Resolve</button>
                 <button class="small-button reject" type="button" data-id="${Number(report.id)}" data-status="dismissed">Dismiss</button>
             </div>
@@ -68,6 +70,32 @@ document.addEventListener("DOMContentLoaded", () => {
     loadReports().catch(error => showMessage(error.message || "Reports could not be loaded.", true));
 
     list.addEventListener("click", async event => {
+        const removeButton = event.target.closest("button[data-remove-listing]");
+        if (removeButton) {
+            const reportId = Number(removeButton.dataset.removeListing);
+            const report = reports.find(entry => entry.id === reportId);
+            if (!report || !report.productId) return;
+            if (!window.confirm(
+                `Remove "${report.target}" and resolve its report? This also deletes conversations for that listing.`
+            )) return;
+
+            removeButton.disabled = true;
+            message.hidden = true;
+            try {
+                await request({
+                    method: "POST",
+                    body: JSON.stringify({ action: "remove", id: reportId })
+                });
+                await loadReports();
+                showMessage("The listing was removed and its report resolved.");
+            } catch (error) {
+                showMessage(error.message || "The listing could not be removed.", true);
+            } finally {
+                removeButton.disabled = false;
+            }
+            return;
+        }
+
         const button = event.target.closest("button[data-id]");
         if (!button) return;
         button.disabled = true;

@@ -26,6 +26,26 @@
         }
     }
 
+    function renderStars(value) {
+        const rating = Number(value);
+        if (!Number.isFinite(rating)) return "☆☆☆☆☆";
+
+        const clampedRating = Math.max(0, Math.min(5, rating));
+        const fullStars = Math.floor(clampedRating);
+        const hasHalfStar = clampedRating % 1 !== 0;
+        let stars = "";
+        for (let i = 1; i <= 5; i++) {
+            if (i <= fullStars) {
+                stars += "★";
+            } else if (hasHalfStar && i === fullStars + 1) {
+                stars += "½";
+            } else {
+                stars += "☆";
+            }
+        }
+        return stars;
+    }
+
     function getSellerRating(sellerUsername) {
         const ratings = readRatings();
         const data = ratings[sellerUsername];
@@ -78,6 +98,7 @@
     }
 
     window.CampusMartSellerRatings = {
+        renderStars,
         getSellerRating,
         addRating,
         incrementTradeCount,

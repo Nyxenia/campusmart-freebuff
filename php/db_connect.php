@@ -16,6 +16,14 @@ if (is_file($localConfig)) {
     }
 }
 
+$driver = strtolower(trim((string) (getenv('CAMPUSMART_DB_DRIVER') ?: ($config['driver'] ?? 'mysql'))));
+if ($driver === 'pgsql') {
+    return require __DIR__ . '/supabase_db_connect.php';
+}
+if ($driver !== 'mysql') {
+    throw new RuntimeException('Unsupported CampusMart database driver.');
+}
+
 $dsn = sprintf(
     'mysql:host=%s;dbname=%s;charset=utf8mb4',
     $config['host'],

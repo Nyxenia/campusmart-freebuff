@@ -35,6 +35,10 @@
     font-size: 11px;
 }
 
+.cart-announcement[hidden] {
+    display: none !important;
+}
+
 .cart-announcement.is-error {
     border-color: #e6a3a3;
     color: #a32637;

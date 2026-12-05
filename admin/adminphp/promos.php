@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
     <head><meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Banners &amp; Promos - CampusMart Admin</title> <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Mouse+Memoirs&display=swap" rel="stylesheet"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> <link rel="stylesheet" href="../css/admin.css"> <link rel="stylesheet" href="../css/promos.css">
-    </head>
+        <link rel="stylesheet" href="../css/responsive.css">
+</head>
     <body>
         <div class="admin-shell">
             <aside class="admin-sidebar"><a class="admin-brand" href="dashboard.php"> <img src="../../images/image.png" alt=""> <span>CampusMart</span> <small>ADMIN</small> </a>
@@ -46,7 +47,6 @@
                     </section>
                     <footer class="admin-footer">
                     CampusMart Admin
-                    <span>Promotions from MySQL</span>
                     </footer>
                 </div>
             </main>

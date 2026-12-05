@@ -8,8 +8,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Mouse+Memoirs&family=Konkhmer+Sleokchher&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/product-details.css">
-    <link rel="stylesheet" href="../css/product-cart.css">
+    <link rel="stylesheet" href="../css/product-details.css?v=product-gallery-1">
+    <link rel="stylesheet" href="../css/product-cart.css?v=cart-toast-1">
+    <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
 <div class="dashboard">
@@ -75,8 +76,11 @@
 
             <section class="product-detail-page" id="productDetail" hidden>
                 <div class="product-detail-main">
-                    <div class="detail-image-frame">
-                        <img id="detailImage" src="" alt="">
+                    <div class="detail-gallery">
+                        <div class="detail-image-frame">
+                            <img id="detailImage" src="" alt="">
+                        </div>
+                        <div class="detail-image-thumbnails" id="detailImageThumbnails" hidden></div>
                     </div>
 
                     <div class="product-summary">
@@ -246,11 +250,13 @@
     </form>
 </dialog>
 
-<script src="../../shared/js/auth.js?v=profile-photo-2"></script>
-<script src="../js/product-catalog.js"></script>
-<script src="../js/product-cart.js"></script>
-<script src="../js/product-details.js"></script>
-<script src="../js/seller-ratings.js"></script>
+<script src="../../shared/js/auth.js?v=product-gallery-1"></script>
+<script src="../js/product-catalog.js?v=product-gallery-1"></script>
+<script src="../js/product-cart.js?v=cart-toast-2"></script>
+<script src="../js/seller-ratings.js?v=rating-ui-1"></script>
+<script src="../js/seller-rating-ui.js?v=rating-ui-1"></script>
+<script src="../js/product-details.js?v=product-gallery-1"></script>
+<script src="../js/safety-report.js?v=report-listing-1"></script>
 <script src="../js/trade-offers.js"></script>
 <script src="../js/message-notifications.js"></script>
 </body>

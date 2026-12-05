@@ -50,7 +50,7 @@ try {
                 'role' => 'student',
             ]);
         } catch (PDOException $error) {
-            if ($error->getCode() === '23000') {
+            if (campusmart_is_unique_violation($error)) {
                 send_json(['error' => 'That username or email is already registered.'], 409);
             }
             throw $error;
@@ -119,7 +119,7 @@ try {
                 'id' => (int) $user['id'],
             ]);
         } catch (PDOException $error) {
-            if ($error->getCode() === '23000') {
+            if (campusmart_is_unique_violation($error)) {
                 send_json(['error' => 'That username or email is already in use.'], 409);
             }
             throw $error;

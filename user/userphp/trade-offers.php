@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/trade-offers.css">
+    <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
 <div class="dashboard">

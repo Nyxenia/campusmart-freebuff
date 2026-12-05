@@ -9,11 +9,7 @@
     }
 
     const storageKey = "campusmartCart";
-    const announcement = document.createElement("p");
-    announcement.className = "cart-announcement";
-    announcement.setAttribute("role", "status");
-    announcement.setAttribute("aria-live", "polite");
-    document.body.appendChild(announcement);
+    let announcement = null;
     let announcementTimer;
 
     const cartButton = document.createElement("button");
@@ -55,7 +51,18 @@
     document.body.appendChild(dialog);
 
     function showAnnouncement(text, isError) {
-        announcement.textContent = text;
+        const announcementText = String(text || "").trim();
+        if (!announcementText) {
+            return;
+        }
+        if (!announcement) {
+            announcement = document.createElement("p");
+            announcement.className = "cart-announcement";
+            announcement.setAttribute("role", "status");
+            announcement.setAttribute("aria-live", "polite");
+            document.body.appendChild(announcement);
+        }
+        announcement.textContent = announcementText;
         announcement.classList.toggle("is-error", Boolean(isError));
         announcement.hidden = false;
         window.clearTimeout(announcementTimer);

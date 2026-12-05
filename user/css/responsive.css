@@ -1,0 +1,530 @@
+@media (min-width: 721px) {
+    .dashboard .main-content {
+        font-size: 14px;
+    }
+
+    .dashboard .main-content :is(p, span, small, label, li, td, th, input, select, textarea, button, a) {
+        font-size: clamp(14px, 1vw, 17px);
+    }
+}
+
+@media (min-width: 1024px) {
+    .dashboard .sidebar {
+        width: clamp(240px, 18vw, 300px);
+        min-width: 240px;
+        max-width: 300px;
+        padding: 30px 20px 24px;
+    }
+
+    .dashboard .brand h1 {
+        font-size: 38px;
+    }
+
+    .dashboard .nav-link {
+        min-height: 46px;
+        font-size: 19px;
+    }
+
+    .dashboard .topbar {
+        min-height: 82px;
+        padding-inline: clamp(24px, 3vw, 60px);
+    }
+
+    .dashboard .search-box {
+        width: clamp(300px, 34vw, 520px);
+        min-height: 48px;
+        padding-inline: 16px;
+    }
+
+    .dashboard .search-box input {
+        font-size: 15px;
+    }
+
+    .dashboard .icon-button {
+        width: 42px;
+        height: 42px;
+        font-size: 19px;
+    }
+
+    .dashboard .profile-button {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+    }
+
+    .dashboard .content-area,
+    .dashboard .favorites-content,
+    .dashboard .selling-content,
+    .dashboard .categories-content,
+    .dashboard .product-details-content,
+    .dashboard .messages-content,
+    .dashboard .profile-content,
+    .dashboard .trade-content,
+    .dashboard .settings-page {
+        width: 100%;
+        max-width: 1600px;
+        margin-right: auto;
+        margin-left: auto;
+        padding-right: clamp(24px, 3vw, 60px);
+        padding-left: clamp(24px, 3vw, 60px);
+    }
+
+    body.market-dashboard .content-area {
+        max-width: 1680px;
+        padding-top: 36px;
+        padding-bottom: 48px;
+    }
+
+    body.market-dashboard .dashboard-welcome h1 {
+        font-size: clamp(34px, 3vw, 48px);
+    }
+
+    body.market-dashboard .dashboard-welcome p:last-child {
+        font-size: 16px;
+    }
+
+    body.market-dashboard .dashboard-browse-link {
+        min-height: 48px;
+        padding: 12px 18px;
+        font-size: 15px;
+    }
+
+    body.market-dashboard .section-title,
+    body.market-dashboard #featuredSection .section-title {
+        font-size: 16px;
+    }
+
+    body.market-dashboard .categories {
+        gap: 16px;
+    }
+
+    body.market-dashboard .category-card {
+        min-height: 94px;
+        height: auto;
+        padding: 14px;
+    }
+
+    body.market-dashboard .category-card i {
+        font-size: 23px;
+    }
+
+    body.market-dashboard .category-card span {
+        font-size: 14px;
+    }
+
+    body.market-dashboard .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+        gap: 22px;
+    }
+
+    body.market-dashboard .product-card {
+        min-height: 250px;
+        height: auto;
+        padding: 14px;
+        border-radius: var(--card-radius);
+    }
+
+    body.market-dashboard .product-image {
+        height: 148px;
+    }
+
+    body.market-dashboard .product-card h3 {
+        font-size: 16px;
+        line-height: 1.35;
+    }
+
+    body.market-dashboard .product-location,
+    body.market-dashboard .price {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    body.market-dashboard .add-button {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+    }
+
+    body.market-dashboard .favorite-button {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    body.market-dashboard .promotions {
+        gap: 16px;
+    }
+
+    body.market-dashboard .promo-card {
+        min-height: 88px;
+        padding: 16px;
+        font-size: 14px;
+    }
+
+    body.market-dashboard .promo-card strong {
+        font-size: 15px;
+    }
+
+    .selling-page-title,
+    .trade-topbar h2,
+    .messages-topbar h2,
+    .profile-topbar h2 {
+        font-size: 26px;
+    }
+
+    .settings-topbar-title {
+        font-size: 18px;
+    }
+
+    .categories-intro,
+    .category-section,
+    .department-section {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .categories-intro h2,
+    .category-section .section-title,
+    .department-section .section-title {
+        font-size: 18px;
+    }
+
+    .categories-intro h2 {
+        font-size: 30px;
+    }
+
+    .categories-intro p {
+        font-size: 16px;
+    }
+
+    .category-hub-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 20px;
+    }
+
+    .category-hub-card {
+        min-height: 148px;
+        padding: 18px;
+    }
+
+    .hub-card-heading {
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .hub-card-heading i {
+        font-size: 22px;
+    }
+
+    .hub-card-heading strong,
+    .hub-count,
+    .hub-details {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .department-hub-list {
+        gap: 12px;
+    }
+
+    .department-hub-card {
+        min-height: 56px;
+        padding: 10px 18px;
+    }
+
+    .department-copy strong {
+        font-size: 14px;
+    }
+
+    .department-copy small,
+    .department-count {
+        font-size: 12px;
+    }
+
+    .favorites-heading h2 {
+        font-size: 28px;
+    }
+
+    .favorites-heading p {
+        font-size: 15px;
+    }
+
+    .favorite-item-card,
+    .seller-listing-card {
+        min-height: 170px;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .favorite-item-card {
+        grid-template-columns: 84px minmax(0, 1fr);
+    }
+
+    .favorite-item-image {
+        width: 84px;
+        height: 116px;
+    }
+
+    .favorite-item-name,
+    .seller-listing-name {
+        font-size: 18px;
+    }
+
+    .favorite-item-copy,
+    .seller-listing-info {
+        font-size: 14px;
+    }
+
+    .favorite-primary-action,
+    .favorite-secondary-action,
+    .listing-action,
+    .add-item-button {
+        min-height: 40px;
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .seller-listing-card {
+        grid-template-columns: 76px minmax(0, 1fr);
+    }
+
+    .seller-listing-image {
+        width: 76px;
+        height: 108px;
+    }
+
+    .listing-section h2 {
+        font-size: 20px;
+    }
+
+    .messages-content {
+        height: auto;
+        min-height: calc(100vh - 180px);
+        padding-top: 28px;
+        padding-bottom: 36px;
+        gap: 28px;
+    }
+
+    .conversation-list {
+        gap: 14px;
+    }
+
+    .conversation-card {
+        padding: 18px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .conversation-card-heading strong,
+    .chat-header-copy strong {
+        font-size: 16px;
+    }
+
+    .chat-panel {
+        height: min(68vh, 760px);
+        min-height: 480px;
+    }
+
+    .chat-header {
+        min-height: 70px;
+        padding: 14px 18px;
+    }
+
+    .chat-messages {
+        padding: 22px;
+        gap: 16px;
+    }
+
+    .product-detail-page {
+        width: min(100%, 1280px);
+    }
+
+    .product-detail-main {
+        gap: clamp(32px, 4vw, 60px);
+    }
+
+    .product-summary h2 {
+        font-size: clamp(28px, 2.4vw, 38px);
+    }
+
+    .detail-image-frame {
+        min-height: 420px;
+    }
+
+    .seller-information {
+        padding: 22px;
+    }
+
+    .seller-actions .seller-action {
+        min-height: 42px;
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .trade-content {
+        max-width: 1600px;
+        padding-top: 38px;
+        padding-bottom: 48px;
+    }
+
+    .trade-offer-list {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+        gap: 22px;
+    }
+
+    .trade-offer-card {
+        padding: 28px;
+    }
+
+    .trade-offer-card h3,
+    .trade-empty h3 {
+        font-size: 22px;
+    }
+
+    .trade-offer-actions button,
+    .trade-empty .seller-action {
+        min-height: 44px;
+        padding: 11px 18px;
+    }
+
+    .profile-content {
+        max-width: 1280px;
+        padding-top: 40px;
+        padding-bottom: 48px;
+    }
+
+    .profile-card {
+        padding: 36px;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        font-size: 40px;
+    }
+
+    .profile-intro h2 {
+        font-size: 28px;
+    }
+
+    .profile-fields {
+        gap: 22px;
+    }
+
+    .profile-field input,
+    .profile-field select,
+    .profile-field textarea {
+        min-height: 46px;
+        padding: 11px 14px;
+    }
+
+    .profile-save-button,
+    .profile-cancel-button {
+        min-height: 44px;
+        padding: 10px 20px;
+    }
+
+    .settings-page {
+        max-width: 1280px;
+        margin-top: 48px;
+        padding-bottom: 52px;
+    }
+
+    .settings-page > h1 {
+        font-size: clamp(38px, 3vw, 50px);
+    }
+
+    .settings-group {
+        margin-top: 34px;
+    }
+
+    .settings-group > h2 {
+        padding: 20px 26px;
+        font-size: 19px;
+    }
+
+    .settings-row {
+        min-height: 100px;
+        padding: 18px 26px;
+    }
+
+    .settings-icon {
+        flex-basis: 54px;
+        width: 54px;
+        height: 54px;
+    }
+
+    .settings-row-copy strong {
+        font-size: 16px;
+    }
+
+    .cart-dialog,
+    .product-details-dialog,
+    .add-item-view {
+        max-height: 88vh;
+        padding-right: 28px;
+        padding-left: 28px;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1023px) {
+    .main-card {
+        width: min(960px, 96vw);
+        height: min(700px, calc(100vh - 40px));
+        min-height: 560px;
+    }
+
+    .form-content {
+        width: min(88%, 420px);
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-card {
+        width: min(1120px, 96vw);
+        height: min(780px, calc(100vh - 64px));
+        min-height: 630px;
+    }
+
+    .form-content {
+        width: min(84%, 480px);
+    }
+
+    .form-heading {
+        font-size: 24px;
+    }
+
+    .form-group label,
+    .description p {
+        font-size: 15px;
+    }
+
+    .description ul {
+        font-size: 16px;
+    }
+
+    .custom-input {
+        min-height: 44px;
+        font-size: 15px;
+    }
+
+    .btn-login,
+    .btn-create {
+        min-height: 46px;
+        font-size: 15px;
+    }
+
+    .form-options,
+    .remember-label,
+    .forgot-link,
+    .signup-link,
+    .login-text,
+    .reset-intro,
+    .reset-message {
+        font-size: 13px;
+    }
+}

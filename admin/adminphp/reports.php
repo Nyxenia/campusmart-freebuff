@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
     <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Safety Reports - CampusMart Admin</title><link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Mouse+Memoirs&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="../css/admin.css"><link rel="stylesheet" href="../css/reports.css">
-    </head>
+        <link rel="stylesheet" href="../css/responsive.css">
+</head>
     <body>
         <div class="admin-shell">
             <aside class="admin-sidebar"><a class="admin-brand" href="dashboard.php"><img src="../../images/image.png" alt=""><span>CampusMart</span><small>ADMIN</small></a>
@@ -41,7 +42,7 @@
                         <p class="empty-state" id="reportsEmpty" hidden>No open safety reports.
                         </p>
                     </section>
-                    <footer class="admin-footer">CampusMart Admin <span>Safety reports from MySQL</span></footer>
+                    <footer class="admin-footer">CampusMart Admin</footer>
                 </div>
             </main>
         </div><script src="../js/reports.js"></script><script src="../js/profile-header.js"></script>

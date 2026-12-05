@@ -15,6 +15,7 @@ href="../css/signup.css?v=mobile-layout-2">
 <style>
 
 </style>
+    <link rel="stylesheet" href="../css/responsive.css">
 </head>
 
 <body>

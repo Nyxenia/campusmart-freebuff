@@ -56,10 +56,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 <td>@${escapeHtml(user.username)}</td>
                 <td>${escapeHtml(user.email)}</td>
                 <td>${escapeHtml(user.department || "Not provided")}</td>
-                <td><span class="status-pill ${active ? "active" : "disabled"}">${active ? "Active" : "Disabled"}</span></td>
+                <td><span class="status-pill ${active ? "active" : "disabled"}">${active ? "Active" : "Suspended"}</span></td>
                 <td><div class="action-group">
                     <button class="small-button" data-profile="${Number(user.id)}" type="button">View profile</button>
-                    <button class="small-button ${active ? "reject" : "approve"}" data-status="${active ? "disabled" : "active"}" data-toggle="${Number(user.id)}" type="button">${active ? "Disable" : "Enable"}</button>
+                    <button class="small-button ${active ? "reject" : "approve"}" data-status="${active ? "disabled" : "active"}" data-toggle="${Number(user.id)}" type="button">${active ? "Suspend" : "Reactivate"}</button>
                 </div></td>
             </tr>`;
         }).join("");
@@ -81,13 +81,18 @@ document.addEventListener("DOMContentLoaded", () => {
             setText("studentProfileCourse", user.department);
             setText("studentProfileYear", user.yearLevel);
             setText("studentProfileBio", user.bio);
-            setText("studentProfileStatus", user.status === "active" ? "Active" : "Disabled");
+            setText("studentProfileStatus", user.status === "active" ? "Active" : "Suspended");
             dialog.showModal();
             return;
         }
 
         const toggleButton = event.target.closest("button[data-toggle]");
         if (!toggleButton) return;
+        const account = users.find(user => user.id === Number(toggleButton.dataset.toggle));
+        if (toggleButton.dataset.status === "disabled" && account &&
+            !window.confirm(`Suspend @${account.username}? They will lose access to CampusMart immediately.`)) {
+            return;
+        }
         toggleButton.disabled = true;
         message.hidden = true;
         try {
@@ -99,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 })
             });
             await loadUsers();
-            showMessage(`Student account ${toggleButton.dataset.status === "active" ? "enabled" : "disabled"}.`);
+            showMessage(`Student account ${toggleButton.dataset.status === "active" ? "reactivated" : "suspended"}.`);
         } catch (error) {
             showMessage(error.message || "The account status could not be changed.", true);
         } finally {

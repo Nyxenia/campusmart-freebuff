@@ -34,17 +34,47 @@ document.addEventListener("DOMContentLoaded", async function () {
     addToCartButton.dataset.cartAdd = productId;
     const detailImageFrame = document.querySelector(".detail-image-frame");
     const detailImage = document.getElementById("detailImage");
-    if (product.image) {
-        detailImage.src = product.image;
+    const thumbnailFrame = document.getElementById("detailImageThumbnails");
+    const images = Array.isArray(product.images)
+        ? product.images.filter(Boolean)
+        : (product.image ? [product.image] : []);
+    thumbnailFrame.replaceChildren();
+    thumbnailFrame.hidden = images.length < 2;
+
+    function showGalleryImage(source, selectedThumbnail) {
+        detailImageFrame.replaceChildren(detailImage);
+        detailImage.src = source;
         detailImage.alt = product.imageAlt;
-        detailImage.addEventListener("error", function () {
+        detailImage.onerror = function () {
             detailImage.remove();
             const imageIcon = document.createElement("i");
             imageIcon.className = "fa-regular fa-image";
             imageIcon.setAttribute("role", "img");
             imageIcon.setAttribute("aria-label", "No photo available");
             detailImageFrame.appendChild(imageIcon);
-        }, { once: true });
+        };
+        thumbnailFrame.querySelectorAll(".detail-image-thumbnail").forEach(function (thumbnail) {
+            thumbnail.classList.toggle("active", thumbnail === selectedThumbnail);
+            thumbnail.setAttribute("aria-pressed", String(thumbnail === selectedThumbnail));
+        });
+    }
+
+    if (images.length > 0) {
+        images.forEach(function (source, index) {
+            const thumbnail = document.createElement("button");
+            thumbnail.type = "button";
+            thumbnail.className = "detail-image-thumbnail";
+            thumbnail.setAttribute("aria-label", "Show photo " + (index + 1));
+            const thumbnailImage = document.createElement("img");
+            thumbnailImage.src = source;
+            thumbnailImage.alt = "";
+            thumbnail.appendChild(thumbnailImage);
+            thumbnail.addEventListener("click", function () {
+                showGalleryImage(source, thumbnail);
+            });
+            thumbnailFrame.appendChild(thumbnail);
+        });
+        showGalleryImage(images[0], thumbnailFrame.firstElementChild);
     } else {
         detailImage.remove();
         const imageIcon = document.createElement("i");
@@ -54,8 +84,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         detailImageFrame.appendChild(imageIcon);
     }
     document.getElementById("detailName").textContent = product.name;
+    const categoryDetails = ["Category: " + product.category];
+    if (product.tag) {
+        categoryDetails.push("Tag: " + product.tag);
+    }
     document.getElementById("detailCategory").textContent =
-        "Category: " + product.category + " | Tag: " + product.tag;
+        categoryDetails.join(" | ");
     document.getElementById("detailCondition").textContent =
         "Condition: " + product.condition;
     document.getElementById("detailPrice").textContent =
@@ -69,118 +103,42 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.getElementById("sellerName").textContent = product.seller;
 
     const currentUser = window.CampusMartAuth.getCurrentUser();
-    const sellerRating = window.CampusMartSellerRatings.getSellerRating(product.sellerUsername);
+    const reportButton = document.getElementById("reportListingBtn");
+    reportButton.dataset.productId = productId;
+    reportButton.dataset.productName = product.name;
+    reportButton.hidden =
+        String(currentUser).toLowerCase() ===
+        String(product.sellerUsername).toLowerCase();
+    const sellerRatings = window.CampusMartSellerRatings;
+    const sellerRating = sellerRatings.getSellerRating(product.sellerUsername);
     const ratingDisplay = document.getElementById("sellerRating");
+    const sellerTradesDisplay = document.getElementById("sellerTrades");
     const starsDisplay = document.querySelector(".seller-rating .rating-stars");
-
-    if (sellerRating) {
-        ratingDisplay.textContent = sellerRating.average;
-        document.getElementById("sellerTrades").textContent = sellerRating.trades;
-        starsDisplay.textContent = renderStars(Number(sellerRating.average));
-        starsDisplay.setAttribute("aria-label", sellerRating.average + " out of 5 stars");
-    } else {
-        ratingDisplay.textContent = product.rating;
-        document.getElementById("sellerTrades").textContent = product.trades;
-    }
+    const ratingValue = sellerRating && sellerRating.average !== "New"
+        ? sellerRating.average
+        : product.rating;
+    const numericRating = Number(ratingValue);
 
     const rateSellerBtn = document.getElementById("rateSellerBtn");
-    const sellerRatingDialog = document.getElementById("sellerRatingDialog");
-    const ratingSellerName = document.getElementById("ratingSellerName");
-    const starRatingContainer = document.getElementById("starRating");
-    const selectedRatingInput = document.getElementById("selectedRating");
-    const sellerRatingForm = document.getElementById("sellerRatingForm");
-    const sellerRatingError = document.getElementById("sellerRatingError");
-    const existingRatingHint = document.getElementById("existingRatingHint");
-    let selectedRating = 0;
+    rateSellerBtn.dataset.sellerUsername = product.sellerUsername;
+    rateSellerBtn.dataset.sellerName = product.seller;
+    const sellerUsername = String(product.sellerUsername).toLowerCase();
+    const reviewerUsername = String(currentUser).toLowerCase();
+    rateSellerBtn.hidden =
+        !currentUser ||
+        sellerUsername === reviewerUsername ||
+        sellerRatings.userHasRated(product.sellerUsername, currentUser);
 
-    function renderStars(value) {
-        const full = Math.floor(value);
-        const hasHalf = value % 1 !== 0;
-        let stars = "";
-        for (let i = 1; i <= 5; i++) {
-            if (i <= full) {
-                stars += "★";
-            } else if (hasHalf && i === full + 1) {
-                stars += "½";
-            } else {
-                stars += "☆";
-            }
-        }
-        return stars;
-    }
-
-    function updateStarUI() {
-        starRatingContainer.querySelectorAll(".star-btn").forEach(function (btn) {
-            const r = Number(btn.dataset.rating);
-            if (r <= selectedRating) {
-                btn.classList.add("selected");
-                btn.setAttribute("aria-checked", "true");
-            } else {
-                btn.classList.remove("selected");
-                btn.setAttribute("aria-checked", "false");
-            }
-        });
-        selectedRatingInput.value = selectedRating;
-    }
-
-    if (rateSellerBtn && sellerRatingDialog) {
-        ratingSellerName.textContent = product.seller;
-
-        const alreadyRated = currentUser && window.CampusMartSellerRatings.userHasRated(product.sellerUsername, currentUser);
-        const isSeller = currentUser && currentUser.toLowerCase() === product.sellerUsername.toLowerCase();
-
-        if (alreadyRated || isSeller || !currentUser) {
-            rateSellerBtn.hidden = true;
-        }
-
-        rateSellerBtn.addEventListener("click", function () {
-            if (alreadyRated || isSeller || !currentUser) return;
-            selectedRating = 0;
-            updateStarUI();
-            sellerRatingError.hidden = true;
-            existingRatingHint.hidden = true;
-            sellerRatingDialog.showModal();
-        });
-
-        starRatingContainer.querySelectorAll(".star-btn").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-                selectedRating = Number(btn.dataset.rating);
-                updateStarUI();
-            });
-        });
-
-        document.getElementById("closeSellerRating").addEventListener("click", function () {
-            sellerRatingDialog.close();
-        });
-        sellerRatingDialog.addEventListener("click", function (event) {
-            if (event.target === sellerRatingDialog) sellerRatingDialog.close();
-        });
-
-        sellerRatingForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            if (!selectedRating || selectedRating < 1 || selectedRating > 5) {
-                sellerRatingError.textContent = "Please select a star rating.";
-                sellerRatingError.hidden = false;
-                return;
-            }
-            sellerRatingError.hidden = true;
-            const comment = document.getElementById("sellerReviewComment").value;
-            window.CampusMartSellerRatings.addRating(product.sellerUsername, selectedRating, comment, currentUser);
-            const updated = window.CampusMartSellerRatings.getSellerRating(product.sellerUsername);
-            ratingDisplay.textContent = updated.average;
-            starsDisplay.textContent = renderStars(Number(updated.average));
-            starsDisplay.setAttribute("aria-label", updated.average + " out of 5 stars");
-            document.getElementById("sellerTrades").textContent = updated.trades;
-            sellerRatingForm.reset();
-            selectedRating = 0;
-            updateStarUI();
-            sellerRatingDialog.close();
-        });
-
-        document.getElementById("cancelSellerRating").addEventListener("click", function () {
-            sellerRatingDialog.close();
-        });
-    }
+    ratingDisplay.textContent = ratingValue || "New";
+    sellerTradesDisplay.textContent =
+        sellerRating ? sellerRating.trades : product.trades;
+    starsDisplay.textContent = sellerRatings.renderStars(numericRating);
+    starsDisplay.setAttribute(
+        "aria-label",
+        Number.isFinite(numericRating) && numericRating > 0
+            ? numericRating + " out of 5 stars"
+            : "No ratings yet"
+    );
 
     const description = document.getElementById("detailDescription");
     product.description.forEach(function (item) {
@@ -193,47 +151,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         message.textContent = text;
         message.hidden = false;
     }
-
-    const reportDialog = document.getElementById("safetyReportDialog");
-    const reportForm = document.getElementById("safetyReportForm");
-    const reportError = document.getElementById("safetyReportError");
-    document.getElementById("reportListingBtn").addEventListener("click", () => {
-        document.getElementById("safetyReportProduct").textContent = product.name;
-        reportError.hidden = true;
-        reportDialog.showModal();
-    });
-    document.getElementById("closeSafetyReport").addEventListener("click", () => reportDialog.close());
-    document.getElementById("cancelSafetyReport").addEventListener("click", () => reportDialog.close());
-    reportForm.addEventListener("submit", async event => {
-        event.preventDefault();
-        if (!reportForm.reportValidity()) return;
-        const submitButton = document.getElementById("submitSafetyReport");
-        submitButton.disabled = true;
-        reportError.hidden = true;
-        try {
-            const values = new FormData(reportForm);
-            const response = await fetch("../../php/api/safety_reports.php?action=submit", {
-                method: "POST",
-                credentials: "same-origin",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    productId: Number(productId),
-                    reason: String(values.get("reason")),
-                    details: String(values.get("details")).trim()
-                })
-            });
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || "The report could not be submitted.");
-            reportForm.reset();
-            reportDialog.close();
-            showMessage("Your report was submitted for admin review.");
-        } catch (error) {
-            reportError.textContent = error.message || "The report could not be submitted.";
-            reportError.hidden = false;
-        } finally {
-            submitButton.disabled = false;
-        }
-    });
 
     document.getElementById("chatSellerBtn")
         .addEventListener("click", function () {

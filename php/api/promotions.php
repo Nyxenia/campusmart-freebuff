@@ -9,7 +9,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
 
 try {
     $query = $pdo->query(
-        'SELECT title, description FROM promotions WHERE is_active = 1 ORDER BY created_at DESC, id DESC'
+        'SELECT title, description FROM promotions WHERE is_active = TRUE ORDER BY created_at DESC, id DESC'
     );
     send_json(['promotions' => $query->fetchAll()]);
 } catch (Throwable $error) {

@@ -281,11 +281,18 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const imageFrame = productDetailsDialog.querySelector(".detail-image-frame");
         const image = document.getElementById("detailImage");
-        imageFrame.replaceChildren();
-        if (product.image) {
-            image.src = product.image;
+        const thumbnailFrame = document.getElementById("detailImageThumbnails");
+        const images = Array.isArray(product.images)
+            ? product.images.filter(Boolean)
+            : (product.image ? [product.image] : []);
+        thumbnailFrame.replaceChildren();
+        thumbnailFrame.hidden = images.length < 2;
+
+        function showGalleryImage(source, selectedThumbnail) {
+            imageFrame.replaceChildren(image);
+            image.src = source;
             image.alt = product.imageAlt;
-            image.addEventListener("error", function () {
+            image.onerror = function () {
                 if (!productDetailsDialog.open) {
                     return;
                 }
@@ -294,9 +301,32 @@ document.addEventListener("DOMContentLoaded", async function () {
                 fallback.setAttribute("role", "img");
                 fallback.setAttribute("aria-label", "No photo available");
                 imageFrame.replaceChildren(fallback);
-            }, { once: true });
-            imageFrame.appendChild(image);
+            };
+
+            thumbnailFrame.querySelectorAll(".detail-image-thumbnail").forEach(function (thumbnail) {
+                thumbnail.classList.toggle("active", thumbnail === selectedThumbnail);
+                thumbnail.setAttribute("aria-pressed", String(thumbnail === selectedThumbnail));
+            });
+        }
+
+        if (images.length > 0) {
+            images.forEach(function (source, index) {
+                const thumbnail = document.createElement("button");
+                thumbnail.type = "button";
+                thumbnail.className = "detail-image-thumbnail";
+                thumbnail.setAttribute("aria-label", "Show photo " + (index + 1));
+                const thumbnailImage = document.createElement("img");
+                thumbnailImage.src = source;
+                thumbnailImage.alt = "";
+                thumbnail.appendChild(thumbnailImage);
+                thumbnail.addEventListener("click", function () {
+                    showGalleryImage(source, thumbnail);
+                });
+                thumbnailFrame.appendChild(thumbnail);
+            });
+            showGalleryImage(images[0], thumbnailFrame.firstElementChild);
         } else {
+            imageFrame.replaceChildren();
             const imageIcon = document.createElement("i");
             imageIcon.className = "fa-regular fa-image";
             imageIcon.setAttribute("role", "img");
@@ -305,13 +335,23 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         document.getElementById("detailName").textContent = product.name;
+        const reportButton = document.getElementById("reportListingBtn");
+        reportButton.dataset.productId = productId;
+        reportButton.dataset.productName = product.name;
+        reportButton.hidden =
+            String(product.sellerUsername).toLowerCase() ===
+            String(auth.getCurrentUser()).toLowerCase();
         const addToCartButton = document.getElementById("addToCartBtn");
         addToCartButton.dataset.cartAdd = productId;
         addToCartButton.disabled = false;
         addToCartButton.innerHTML =
             '<i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to Cart';
+        const categoryDetails = ["Category: " + product.category];
+        if (product.tag) {
+            categoryDetails.push("Tag: " + product.tag);
+        }
         document.getElementById("detailCategory").textContent =
-            "Category: " + product.category + " | Tag: " + product.tag;
+            categoryDetails.join(" | ");
         document.getElementById("detailCondition").textContent =
             "Condition: " + product.condition;
         document.getElementById("detailPrice").textContent =
@@ -323,8 +363,36 @@ document.addEventListener("DOMContentLoaded", async function () {
         document.getElementById("detailPriceNote").textContent =
             "(" + product.priceNote + ")";
         document.getElementById("sellerName").textContent = product.seller;
-        document.getElementById("sellerRating").textContent = product.rating;
-        document.getElementById("sellerTrades").textContent = product.trades;
+        const sellerRatings = window.CampusMartSellerRatings;
+        const sellerRating =
+            sellerRatings.getSellerRating(product.sellerUsername);
+        const ratingValue = sellerRating && sellerRating.average !== "New"
+            ? sellerRating.average
+            : product.rating;
+        const numericRating = Number(ratingValue);
+        const ratingDisplay = document.getElementById("sellerRating");
+        const sellerTradesDisplay = document.getElementById("sellerTrades");
+        const starsDisplay =
+            document.querySelector(".seller-rating .rating-stars");
+        ratingDisplay.textContent = ratingValue || "New";
+        sellerTradesDisplay.textContent =
+            sellerRating ? sellerRating.trades : product.trades;
+        starsDisplay.textContent = sellerRatings.renderStars(numericRating);
+        starsDisplay.setAttribute(
+            "aria-label",
+            Number.isFinite(numericRating) && numericRating > 0
+                ? numericRating + " out of 5 stars"
+                : "No ratings yet"
+        );
+
+        const rateSellerButton = document.getElementById("rateSellerBtn");
+        rateSellerButton.dataset.sellerUsername = product.sellerUsername;
+        rateSellerButton.dataset.sellerName = product.seller;
+        const sellerUsername = String(product.sellerUsername).toLowerCase();
+        const reviewerUsername = String(auth.getCurrentUser()).toLowerCase();
+        rateSellerButton.hidden =
+            sellerUsername === reviewerUsername ||
+            sellerRatings.userHasRated(product.sellerUsername, auth.getCurrentUser());
 
         const description = document.getElementById("detailDescription");
         description.replaceChildren();

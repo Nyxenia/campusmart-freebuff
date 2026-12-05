@@ -14,6 +14,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     const formMessage = document.getElementById("formMessage");
     let editingId = null;
     let selectedPhotos = [];
+    let selectedUploadFiles = [null, null, null];
+    let activePhotoIndex = 0;
     let listings;
 
     function showMessage(element, text) {
@@ -30,17 +32,21 @@ document.addEventListener("DOMContentLoaded", async function () {
         try {
             for (const nextListing of nextListings) {
                 const current = listings.find(entry => entry.id === nextListing.id);
-                if (current && ["title", "category", "tag", "condition", "price",
-                    "priceType", "date", "status", "image"].every(key =>
-                    current[key] === nextListing[key])) {
+                const hasImageReplacement = Array.isArray(nextListing.imageFiles) &&
+                    nextListing.imageFiles.some(Boolean);
+                const currentImages = JSON.stringify(current && current.images || []);
+                const nextImages = JSON.stringify(nextListing.images || []);
+                if (current && !hasImageReplacement && currentImages === nextImages &&
+                    ["title", "category", "tag", "condition", "price", "priceType",
+                        "date", "status", "image"].every(key =>
+                        current[key] === nextListing[key])) {
                     continue;
                 }
                 const saved = await window.CampusMartAuth.saveListing(nextListing);
-                if (current) {
-                    nextListing.id = saved.id;
-                } else {
-                    nextListing.id = saved.id;
-                }
+                nextListing.id = saved.id;
+                nextListing.image = saved.image;
+                nextListing.images = saved.images;
+                nextListing.imageFiles = [null, null, null];
             }
             for (const existing of listings) {
                 if (!nextListings.some(entry => entry.id === existing.id)) {
@@ -50,7 +56,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             listings = await window.CampusMartAuth.getListings();
             return true;
         } catch (error) {
-            showMessage(pageMessage, error instanceof Error
+            showMessage(addItemView.open ? formMessage : pageMessage, error instanceof Error
                 ? error.message
                 : "Your listings could not be saved in this browser.");
             return false;
@@ -230,7 +236,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         hideMessage(formMessage);
         addItemView.showModal();
         listingForm.reset();
-        selectedPhotos = [];
+        selectedPhotos = ["", "", ""];
+        selectedUploadFiles = [null, null, null];
+        activePhotoIndex = 0;
         photoInput.value = "";
         renderPhotoPreview();
         editingId = listing ? listing.id : null;
@@ -250,10 +258,14 @@ document.addEventListener("DOMContentLoaded", async function () {
             listingForm.querySelectorAll('input[name="priceType"]').forEach(function (input) {
                 input.checked = input.value === priceType;
             });
-            if (listing.image && listing.image.startsWith("data:image/")) {
-                selectedPhotos = [listing.image];
-                renderPhotoPreview();
-            }
+            const images = Array.isArray(listing.images)
+                ? listing.images
+                : [listing.image || ""];
+            selectedPhotos = ["", "", ""];
+            images.slice(0, 3).forEach(function (image, index) {
+                selectedPhotos[index] = image || "";
+            });
+            renderPhotoPreview();
         }
     }
 
@@ -263,7 +275,8 @@ document.addEventListener("DOMContentLoaded", async function () {
             addItemView.close();
         }
         listingForm.reset();
-        selectedPhotos = [];
+        selectedPhotos = ["", "", ""];
+        selectedUploadFiles = [null, null, null];
         photoInput.value = "";
         editingId = null;
     }
@@ -274,6 +287,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             const tile = document.createElement("button");
             tile.type = "button";
             tile.className = "photo-upload-tile";
+            tile.dataset.photoIndex = String(index);
             tile.setAttribute("aria-label", index === 0
                 ? "Choose cover photo"
                 : "Choose photo " + (index + 1));
@@ -297,9 +311,10 @@ document.addEventListener("DOMContentLoaded", async function () {
             tile.appendChild(preview);
             photoPreview.appendChild(tile);
         }
-        photoCount.textContent = selectedPhotos.length
-            ? selectedPhotos.length + " of 5 photos selected. The first is the cover."
-            : "Choose up to 5 item photos.";
+        const selectedCount = selectedPhotos.filter(Boolean).length;
+        photoCount.textContent = selectedCount
+            ? selectedCount + " of 3 photos selected. The first filled slot is the cover."
+            : "Choose up to 3 item photos.";
     }
 
     function readPhoto(file) {
@@ -308,8 +323,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                 reject(new Error("Choose an image file."));
                 return;
             }
-            if (file.size > 3500000) {
-                reject(new Error("Choose a photo smaller than 3.5 MB."));
+            if (file.size > 1024 * 1024) {
+                reject(new Error("Choose a photo 1 MB or smaller."));
                 return;
             }
             const reader = new FileReader();
@@ -327,6 +342,28 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
     }
 
+    async function applyPhotoFiles(files, startIndex) {
+        if (files.length === 0) {
+            return;
+        }
+        if (startIndex < 0 || startIndex + files.length > 3) {
+            showMessage(formMessage, "Choose photos that fit in the three available slots.");
+            return;
+        }
+
+        try {
+            const previews = await Promise.all(files.map(readPhoto));
+            previews.forEach(function (preview, offset) {
+                selectedPhotos[startIndex + offset] = preview;
+                selectedUploadFiles[startIndex + offset] = files[offset];
+            });
+            hideMessage(formMessage);
+            renderPhotoPreview();
+        } catch (error) {
+            showMessage(formMessage, error.message);
+        }
+    }
+
     function collectFormData(status) {
         const formData = new FormData(listingForm);
         const existing = editingId
@@ -335,6 +372,13 @@ document.addEventListener("DOMContentLoaded", async function () {
             })
             : null;
         const priceValue = String(formData.get("price") || "");
+
+        const images = existing && Array.isArray(existing.images)
+            ? existing.images.slice(0, 3)
+            : [existing && existing.image || "", "", ""];
+        while (images.length < 3) {
+            images.push("");
+        }
 
         return {
             id: editingId || "listing-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
@@ -352,7 +396,9 @@ document.addEventListener("DOMContentLoaded", async function () {
                     year: "numeric"
                 }),
             status: status,
-            image: selectedPhotos[0] || (existing && existing.image) || "",
+            image: existing && existing.image || "",
+            images,
+            imageFiles: selectedUploadFiles.slice(),
             buyer: existing && existing.buyer,
             views: existing && existing.views,
             activeChats: existing && existing.activeChats
@@ -379,7 +425,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         renderListings();
         showMessage(pageMessage, status === "draft"
             ? "Your draft has been saved."
-            : "Your item has been submitted for admin review.");
+            : "Your item is now live.");
     }
 
     async function changeListing(id, action) {
@@ -426,7 +472,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             renderListings();
             showMessage(pageMessage, listing.status === "sold"
                 ? "The listing was marked as sold."
-                : "The listing was submitted for admin review.");
+                : "The listing is live again.");
         }
     }
 
@@ -489,7 +535,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     photoPreview.addEventListener("click", function (event) {
-        if (event.target.closest(".photo-upload-tile")) {
+        const tile = event.target.closest(".photo-upload-tile");
+        if (tile) {
+            activePhotoIndex = Number(tile.dataset.photoIndex);
             photoInput.click();
         }
     });
@@ -505,57 +553,22 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
-    photoPreview.addEventListener("drop", function (event) {
+    photoPreview.addEventListener("drop", async function (event) {
         event.preventDefault();
         photoPreview.parentElement.classList.remove("drag-over");
         if (!event.dataTransfer) {
             showMessage(formMessage, "Dropped photos could not be accessed.");
             return;
         }
-        const transfer = new DataTransfer();
-        Array.from(event.dataTransfer.files).forEach(function (file) {
-            transfer.items.add(file);
-        });
-        photoInput.files = transfer.files;
-        photoInput.dispatchEvent(new Event("change", { bubbles: true }));
+        const tile = event.target.closest(".photo-upload-tile");
+        const startIndex = tile ? Number(tile.dataset.photoIndex) : 0;
+        await applyPhotoFiles(Array.from(event.dataTransfer.files), startIndex);
     });
 
     photoInput.addEventListener("change", async function () {
         const files = Array.from(photoInput.files || []);
-        if (files.length > 5) {
-            photoInput.value = "";
-            showMessage(formMessage, "Choose no more than 5 photos.");
-            return;
-        }
-        if (files.some(function (file) {
-            return !file.type.startsWith("image/");
-        })) {
-            photoInput.value = "";
-            showMessage(formMessage, "Only image files can be uploaded.");
-            return;
-        }
-        if (files.some(function (file) {
-            return file.size > 1024 * 1024;
-        })) {
-            photoInput.value = "";
-            showMessage(formMessage, "Each photo must be 1 MB or smaller so it can be saved with your listing.");
-            return;
-        }
-        if (files.reduce(function (total, file) {
-            return total + file.size;
-        }, 0) > 2 * 1024 * 1024) {
-            photoInput.value = "";
-            showMessage(formMessage, "The combined photo size must be 2 MB or smaller.");
-            return;
-        }
-
-        try {
-            selectedPhotos = await Promise.all(files.map(readPhoto));
-            hideMessage(formMessage);
-            renderPhotoPreview();
-        } catch (error) {
-            showMessage(formMessage, error.message);
-        }
+        await applyPhotoFiles(files.slice(0, 1), activePhotoIndex);
+        photoInput.value = "";
     });
 
     document.querySelectorAll(".listing-card-list").forEach(function (container) {

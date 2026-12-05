@@ -141,12 +141,22 @@ try {
             send_json(['error' => 'You cannot start a chat with yourself about your own listing.'], 422);
         }
 
-        $create = $pdo->prepare(
-            'INSERT INTO chat_conversations (product_id, buyer_id, seller_id) VALUES (?, ?, ?) '
-            . 'ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)'
-        );
-        $create->execute([(int) $productId, $userId, (int) $product['seller_id']]);
-        $conversationId = (int) $pdo->lastInsertId();
+        if (campusmart_db_driver($pdo) === 'pgsql') {
+            $create = $pdo->prepare(
+                'INSERT INTO chat_conversations (product_id, buyer_id, seller_id) VALUES (?, ?, ?) '
+                . 'ON CONFLICT (product_id, buyer_id) DO UPDATE '
+                . 'SET updated_at = chat_conversations.updated_at RETURNING id'
+            );
+            $create->execute([(int) $productId, $userId, (int) $product['seller_id']]);
+            $conversationId = (int) $create->fetchColumn();
+        } else {
+            $create = $pdo->prepare(
+                'INSERT INTO chat_conversations (product_id, buyer_id, seller_id) VALUES (?, ?, ?) '
+                . 'ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)'
+            );
+            $create->execute([(int) $productId, $userId, (int) $product['seller_id']]);
+            $conversationId = campusmart_last_insert_id($pdo, 'chat_conversations_id_seq');
+        }
         send_json(['conversationId' => $conversationId], 201);
     }
 
@@ -167,7 +177,10 @@ try {
         $insert->execute([(int) $conversationId, $userId, $message]);
         $update = $pdo->prepare('UPDATE chat_conversations SET updated_at = CURRENT_TIMESTAMP WHERE id = ?');
         $update->execute([(int) $conversationId]);
-        send_json(['ok' => true, 'messageId' => (int) $pdo->lastInsertId()], 201);
+        send_json([
+            'ok' => true,
+            'messageId' => campusmart_last_insert_id($pdo, 'chat_messages_id_seq'),
+        ], 201);
     }
 
     send_json(['error' => 'Unknown messages action.'], 404);

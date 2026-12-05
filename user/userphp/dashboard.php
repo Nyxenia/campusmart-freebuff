@@ -15,8 +15,9 @@
 
     <!-- CSS File -->
     <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/product-details.css">
-    <link rel="stylesheet" href="../css/product-cart.css">
+    <link rel="stylesheet" href="../css/product-details.css?v=product-gallery-1">
+    <link rel="stylesheet" href="../css/product-cart.css?v=cart-toast-1">
+    <link rel="stylesheet" href="../css/responsive.css">
 </head>
 
 <body class="market-dashboard">
@@ -427,8 +428,11 @@
         <div class="page-message" id="detailMessage" role="status" hidden></div>
         <section class="product-detail-page" id="productDetail">
             <div class="product-detail-main">
-                <div class="detail-image-frame">
-                    <img id="detailImage" src="" alt="">
+                <div class="detail-gallery">
+                    <div class="detail-image-frame">
+                        <img id="detailImage" src="" alt="">
+                    </div>
+                    <div class="detail-image-thumbnails" id="detailImageThumbnails" hidden></div>
                 </div>
                 <div class="product-summary">
                     <h2 id="detailName"></h2>
@@ -470,10 +474,104 @@
                         <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
                         Add to Cart
                     </button>
+                    <button class="seller-action" id="reportListingBtn"
+                            type="button">
+                        <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                        Report Listing
+                    </button>
+                    <button class="seller-action" id="rateSellerBtn"
+                            type="button">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        Rate Seller
+                    </button>
                 </div>
             </section>
         </section>
     </div>
+</dialog>
+
+<dialog class="trade-offer-dialog safety-report-dialog" id="safetyReportDialog"
+        aria-labelledby="safetyReportHeading">
+    <header class="details-modal-header">
+        <h2 id="safetyReportHeading">Report this listing</h2>
+        <button class="details-modal-close" id="closeSafetyReport" type="button"
+                aria-label="Close report form">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+    </header>
+    <form class="trade-offer-form" id="safetyReportForm">
+        <p class="trade-offer-product" id="safetyReportProduct"></p>
+        <label for="safetyReportReason">Reason</label>
+        <select id="safetyReportReason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option>Misleading information</option>
+            <option>Prohibited item</option>
+            <option>Suspected scam</option>
+            <option>Harassment or safety concern</option>
+            <option>Other</option>
+        </select>
+        <label for="safetyReportDetails">Details</label>
+        <textarea id="safetyReportDetails" name="details" rows="4"
+                  maxlength="1000" required
+                  placeholder="Tell us why this listing should be reviewed"></textarea>
+        <p class="page-message trade-offer-error" id="safetyReportError"
+           role="alert" hidden></p>
+        <div class="trade-offer-form-actions">
+            <button class="seller-action" id="submitSafetyReport" type="submit">
+                Submit report
+            </button>
+            <button class="trade-offer-cancel" id="cancelSafetyReport"
+                    type="button">Cancel</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog class="seller-rating-dialog" id="sellerRatingDialog"
+        aria-labelledby="sellerRatingHeading">
+    <header class="details-modal-header">
+        <h2 id="sellerRatingHeading">
+            Rate <span id="ratingSellerName"></span>
+        </h2>
+        <button class="details-modal-close" id="closeSellerRating" type="button"
+                aria-label="Close rating form">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+    </header>
+    <form class="trade-offer-form" id="sellerRatingForm">
+        <p class="seller-rating-hint">
+            How was your experience with this seller?
+        </p>
+        <div class="star-rating" id="starRating" role="radiogroup"
+             aria-label="Select a rating">
+            <button type="button" class="star-btn" data-rating="1"
+                    aria-label="1 star" aria-checked="false">★</button>
+            <button type="button" class="star-btn" data-rating="2"
+                    aria-label="2 stars" aria-checked="false">★</button>
+            <button type="button" class="star-btn" data-rating="3"
+                    aria-label="3 stars" aria-checked="false">★</button>
+            <button type="button" class="star-btn" data-rating="4"
+                    aria-label="4 stars" aria-checked="false">★</button>
+            <button type="button" class="star-btn" data-rating="5"
+                    aria-label="5 stars" aria-checked="false">★</button>
+        </div>
+        <input type="hidden" id="selectedRating" name="rating" value="">
+        <label for="sellerReviewComment">Review (optional)</label>
+        <textarea id="sellerReviewComment" name="comment" rows="3"
+                  maxlength="500"
+                  placeholder="Tell other students about this seller..."></textarea>
+        <p class="page-message seller-rating-error" id="sellerRatingError"
+           role="alert" hidden></p>
+        <div class="trade-offer-form-actions">
+            <button class="seller-action" id="submitSellerRating" type="submit">
+                Submit Rating
+            </button>
+            <button class="trade-offer-cancel" id="cancelSellerRating"
+                    type="button">Cancel</button>
+        </div>
+        <p class="seller-rating-hint" id="existingRatingHint" hidden>
+            You have already rated this seller.
+        </p>
+    </form>
 </dialog>
 
 <dialog class="trade-offer-dialog" id="tradeOfferDialog"
@@ -525,12 +623,15 @@
 </dialog>
 
 <!-- JavaScript File -->
-<script src="../../shared/js/auth.js?v=profile-photo-2"></script>
-<script src="../js/product-catalog.js"></script>
-<script src="../js/product-cart.js"></script>
-<script src="../js/product-details.js"></script>
+<script src="../../shared/js/auth.js?v=product-gallery-1"></script>
+<script src="../js/product-catalog.js?v=product-gallery-1"></script>
+<script src="../js/product-cart.js?v=cart-toast-2"></script>
+<script src="../js/seller-ratings.js?v=rating-ui-1"></script>
+<script src="../js/seller-rating-ui.js?v=rating-ui-1"></script>
+<script src="../js/product-details.js?v=product-gallery-1"></script>
+<script src="../js/safety-report.js?v=report-listing-1"></script>
 <script src="../js/trade-offers.js"></script>
-<script src="../js/dashboard.js?v=profile-photo-2"></script>
+<script src="../js/dashboard.js?v=product-gallery-1"></script>
 
 <script src="../js/message-notifications.js"></script>
 </body>

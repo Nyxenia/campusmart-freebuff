@@ -3,3 +3,6 @@
 /database/*.sqlite-wal
 /php/config.local.php
 /node_modules/
+*.private.php
+php/*.local.php
+php/supabase_*_config.php

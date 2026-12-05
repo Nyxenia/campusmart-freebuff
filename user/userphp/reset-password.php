@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../css/login.css">
     <link rel="stylesheet" href="../css/password-reset.css">
     <link href="https://fonts.googleapis.com/css2?family=Konkhmer+Sleokchher&family=Kosugi+Maru&family=Mouse+Memoirs&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
 <div class="main-card">

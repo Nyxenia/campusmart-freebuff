@@ -81,11 +81,15 @@ try {
         $query->execute([$email]);
         $user = $query->fetch();
         if ($user) {
+            $now = time();
             $recent = $pdo->prepare(
                 'SELECT id FROM password_reset_tokens WHERE user_id = ? '
-                . 'AND created_at >= DATE_SUB(CURRENT_TIMESTAMP, INTERVAL 60 SECOND) ORDER BY id DESC LIMIT 1'
+                . 'AND created_at >= ? ORDER BY id DESC LIMIT 1'
             );
-            $recent->execute([(int) $user['id']]);
+            $recent->execute([
+                (int) $user['id'],
+                campusmart_utc_datetime($pdo, $now - 60),
+            ]);
             if ($recent->fetchColumn()) {
                 send_json($genericResponse);
             }
@@ -95,9 +99,13 @@ try {
             $pdo->beginTransaction();
             $pdo->prepare('DELETE FROM password_reset_tokens WHERE user_id = ?')->execute([(int) $user['id']]);
             $insert = $pdo->prepare(
-                'INSERT INTO password_reset_tokens (user_id, token_hash, attempts, expires_at) VALUES (?, ?, 0, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 15 MINUTE))'
+                'INSERT INTO password_reset_tokens (user_id, token_hash, attempts, expires_at) VALUES (?, ?, 0, ?)'
             );
-            $insert->execute([(int) $user['id'], $codeHash]);
+            $insert->execute([
+                (int) $user['id'],
+                $codeHash,
+                campusmart_utc_datetime($pdo, $now + 15 * 60),
+            ]);
             $pdo->commit();
 
             $config = is_file(dirname(__DIR__) . '/config.local.php') ? require dirname(__DIR__) . '/config.local.php' : [];
@@ -124,9 +132,9 @@ try {
         $query = $pdo->prepare(
             'SELECT pr.id, pr.user_id, pr.token_hash, pr.attempts FROM password_reset_tokens pr '
             . 'INNER JOIN users u ON u.id = pr.user_id '
-            . 'WHERE u.email = ? AND pr.expires_at > UTC_TIMESTAMP() ORDER BY pr.id DESC LIMIT 1 FOR UPDATE'
+            . 'WHERE u.email = ? AND pr.expires_at > ? ORDER BY pr.id DESC LIMIT 1 FOR UPDATE'
         );
-        $query->execute([$email]);
+        $query->execute([$email, campusmart_utc_datetime($pdo)]);
         $reset = $query->fetch();
         if (!$reset || (int) $reset['attempts'] >= 5) {
             $pdo->rollBack();
@@ -166,9 +174,9 @@ try {
         $tokenHash = hash('sha256', $token);
         $pdo->beginTransaction();
         $query = $pdo->prepare(
-            'SELECT user_id FROM password_reset_tokens WHERE token_hash = ? AND expires_at > UTC_TIMESTAMP() LIMIT 1 FOR UPDATE'
+            'SELECT user_id FROM password_reset_tokens WHERE token_hash = ? AND expires_at > ? LIMIT 1 FOR UPDATE'
         );
-        $query->execute([$tokenHash]);
+        $query->execute([$tokenHash, campusmart_utc_datetime($pdo)]);
         $reset = $query->fetch();
         if (!$reset) {
             $pdo->rollBack();

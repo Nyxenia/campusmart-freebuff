@@ -201,6 +201,11 @@ function fetchAndRenderProducts() {
         .then(function (rows) {
             const products = {};
             rows.forEach(function (row) {
+                const images = [
+                    row.image || "",
+                    row.image_2 || "",
+                    row.image_3 || ""
+                ];
                 products[String(row.id)] = {
                     id: String(row.id),
                     name: row.name,
@@ -209,7 +214,8 @@ function fetchAndRenderProducts() {
                     condition: row.condition || "",
                     price: Number(row.price),
                     priceNote: row.priceNote || "Fixed Price",
-                    image: row.image || "",
+                    image: images.find(Boolean) || "",
+                    images,
                     imageAlt: row.imageAlt || row.name,
                     description: Array.isArray(row.description) ? row.description : [],
                     seller: row.seller,

@@ -4,3 +4,14 @@
     flex-wrap: wrap;
     gap: 9px;
 }
+
+@media (max-width: 1023px) {
+    .report-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .report-card .action-group {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}

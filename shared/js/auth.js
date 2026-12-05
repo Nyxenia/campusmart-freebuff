@@ -9,11 +9,13 @@
     const CURRENT_ID_KEY = "campusMart.currentId";
 
     async function request(url, options) {
+        const body = options && options.body;
+        const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
         const response = await fetch(url, {
             credentials: "same-origin",
             ...options,
             headers: {
-                ...(options && options.body ? { "Content-Type": "application/json" } : {}),
+                ...(body && !isFormData ? { "Content-Type": "application/json" } : {}),
                 ...(options && options.headers ? options.headers : {})
             }
         });
@@ -50,6 +52,16 @@
         const status = product.status === "available" || product.status === "reserved"
             ? "active"
             : product.status;
+        const images = Array.isArray(product.images)
+            ? product.images.slice(0, 3).map(image => String(image || ""))
+            : [
+                product.image || "",
+                product.image_2 || "",
+                product.image_3 || ""
+            ];
+        while (images.length < 3) {
+            images.push("");
+        }
         return {
             id: String(product.id),
             title: product.name,
@@ -60,7 +72,8 @@
             priceType: product.priceNote || "Fixed Price",
             date: product.date || "",
             status,
-            image: product.image || ""
+            image: product.image || images.find(Boolean) || "",
+            images
         };
     }
 
@@ -141,9 +154,38 @@
         },
 
         async saveListing(listing) {
+            const imageFiles = Array.isArray(listing.imageFiles) ? listing.imageFiles : [];
+            if (typeof File !== "undefined" && imageFiles.some(file => file instanceof File)) {
+                const body = new FormData();
+                Object.entries(listing).forEach(([key, value]) => {
+                    if (
+                        !["image", "images", "imageFile", "imageFiles"].includes(key)
+                        && value !== undefined
+                        && value !== null
+                    ) {
+                        body.append(key, String(value));
+                    }
+                });
+                imageFiles.forEach((file, index) => {
+                    if (file instanceof File) {
+                        body.append("image_" + index, file, file.name);
+                    }
+                });
+                const result = await request(PRODUCTS_ENDPOINT, {
+                    method: "POST",
+                    body
+                });
+                return toListing(result.product);
+            }
+
+            const payload = Object.assign({}, listing);
+            delete payload.imageFile;
+            delete payload.imageFiles;
+            delete payload.image;
+            delete payload.images;
             const result = await request(PRODUCTS_ENDPOINT, {
                 method: "POST",
-                body: JSON.stringify(listing)
+                body: JSON.stringify(payload)
             });
             return toListing(result.product);
         },

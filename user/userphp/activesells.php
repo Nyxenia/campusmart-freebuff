@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/activesells.css">
+    <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
 <div class="dashboard">
@@ -136,15 +137,15 @@
 
                 <form id="listingForm">
                     <section class="form-section">
-                        <h2>1. UPLOAD ITEM PHOTOS <span>(Max 5 photos)</span></h2>
+                        <h2>1. UPLOAD ITEM PHOTOS <span>(Max 3 photos)</span></h2>
                         <div class="photo-upload-row">
                             <input id="photoInput" type="file" accept="image/*"
-                                   multiple hidden>
+                                   hidden>
                             <div class="photo-preview-grid" id="photoPreview"
                                  aria-label="Item photo previews"></div>
                             <p class="upload-hint">Drag &amp; drop or browse</p>
                         </div>
-                        <p class="photo-count" id="photoCount">Choose up to 5 item photos.</p>
+                        <p class="photo-count" id="photoCount">Choose up to 3 item photos.</p>
                     </section>
 
                     <section class="form-section">
@@ -216,8 +217,8 @@
     </main>
 </div>
 
-<script src="../../shared/js/auth.js?v=profile-photo-2"></script>
-<script src="../js/activesells.js"></script>
+<script src="../../shared/js/auth.js?v=product-gallery-1"></script>
+<script src="../js/activesells.js?v=product-gallery-1"></script>
 <script src="../js/message-notifications.js"></script>
 </body>
 </html>

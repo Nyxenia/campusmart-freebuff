@@ -78,6 +78,34 @@ function require_admin(PDO $pdo): array
     return $user;
 }
 
+function campusmart_db_driver(PDO $pdo): string
+{
+    return (string) $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
+}
+
+function campusmart_last_insert_id(PDO $pdo, string $sequenceName): int
+{
+    $id = campusmart_db_driver($pdo) === 'pgsql'
+        ? $pdo->lastInsertId($sequenceName)
+        : $pdo->lastInsertId();
+
+    return (int) $id;
+}
+
+function campusmart_is_unique_violation(PDOException $error): bool
+{
+    return in_array((string) $error->getCode(), ['23000', '23505'], true);
+}
+
+function campusmart_utc_datetime(PDO $pdo, ?int $timestamp = null): string
+{
+    $format = campusmart_db_driver($pdo) === 'pgsql'
+        ? 'Y-m-d H:i:sP'
+        : 'Y-m-d H:i:s';
+
+    return gmdate($format, $timestamp ?? time());
+}
+
 function public_user(array $user): array
 {
     return [

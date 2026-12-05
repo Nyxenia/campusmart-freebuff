@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
     <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Items & Listings - CampusMart Admin</title><link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Mouse+Memoirs&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="../css/admin.css"><link rel="stylesheet" href="../css/listings.css">
-    </head>
+        <link rel="stylesheet" href="../css/responsive.css">
+</head>
     <body>
         <div class="admin-shell">
             <aside class="admin-sidebar"><a class="admin-brand" href="dashboard.php"><img src="../../images/image.png" alt=""><span>CampusMart</span><small>ADMIN</small></a>
@@ -61,7 +62,7 @@
                         <p class="empty-state" id="listingsEmpty" hidden>There are no marketplace listings yet.
                         </p>
                     </section>
-                    <footer class="admin-footer">CampusMart Admin <span>Marketplace listings from MySQL</span>
+                    <footer class="admin-footer">CampusMart Admin
                     </footer>
                 </div>
             </main>

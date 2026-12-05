@@ -23,6 +23,7 @@ href="../css/login.css?v=mobile-layout-2">
 
 
 </style>
+    <link rel="stylesheet" href="../css/responsive.css">
 </head>
 
 <body>

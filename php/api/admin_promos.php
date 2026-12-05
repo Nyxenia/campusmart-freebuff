@@ -35,10 +35,13 @@ try {
             send_json(['error' => 'Enter a title up to 60 characters and a description up to 120 characters.'], 422);
         }
         $insert = $pdo->prepare(
-            'INSERT INTO promotions (title, description, is_active, created_by) VALUES (?, ?, 1, ?)'
+            'INSERT INTO promotions (title, description, is_active, created_by) VALUES (?, ?, TRUE, ?)'
         );
         $insert->execute([$title, $description, (int) $admin['id']]);
-        send_json(['ok' => true, 'id' => (int) $pdo->lastInsertId()], 201);
+        send_json([
+            'ok' => true,
+            'id' => campusmart_last_insert_id($pdo, 'promotions_id_seq'),
+        ], 201);
     }
 
     $id = filter_var($data['id'] ?? null, FILTER_VALIDATE_INT);
@@ -51,8 +54,11 @@ try {
         if ($active === null) {
             send_json(['error' => 'Choose whether the promotion should be active.'], 422);
         }
+        $activeValue = campusmart_db_driver($pdo) === 'pgsql'
+            ? ($active ? 'true' : 'false')
+            : ($active ? 1 : 0);
         $update = $pdo->prepare('UPDATE promotions SET is_active = ? WHERE id = ?');
-        $update->execute([$active ? 1 : 0, $id]);
+        $update->execute([$activeValue, $id]);
         if ($update->rowCount() === 0) {
             $exists = $pdo->prepare('SELECT id FROM promotions WHERE id = ?');
             $exists->execute([$id]);

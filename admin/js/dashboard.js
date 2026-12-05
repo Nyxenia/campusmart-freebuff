@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("overviewStudents").innerHTML = result.recentStudents.map(user => `
             <tr><td>@${escapeHtml(user.username)}</td><td>${escapeHtml(user.email)}</td>
             <td>${escapeHtml(user.department || "Not provided")}</td>
-            <td><span class="status-pill ${user.status === "active" ? "active" : "disabled"}">${escapeHtml(user.status)}</span></td>
+            <td><span class="status-pill ${user.status === "active" ? "active" : "disabled"}">${user.status === "active" ? "Active" : "Suspended"}</span></td>
             <td><a href="students.php">View</a></td></tr>`).join("");
 
         filterOverview();

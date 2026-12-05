@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
     <head><meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Admin Profile - CampusMart</title> <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Mouse+Memoirs&display=swap" rel="stylesheet"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> <link rel="stylesheet" href="../css/admin.css"> <link rel="stylesheet" href="../css/profile.css">
-    </head>
+        <link rel="stylesheet" href="../css/responsive.css">
+</head>
     <body>
         <div class="admin-shell">
             <aside class="admin-sidebar"><a class="admin-brand" href="dashboard.php"><img src="../../images/image.png" alt=""><span>CampusMart</span><small>ADMIN</small></a>
@@ -10,7 +11,7 @@
             </aside>
             <main class="admin-main">
                 <header class="admin-topbar"><a class="admin-profile-back" href="dashboard.php"><i class="fa-solid fa-arrow-left"></i> Admin dashboard</a>
-                    <div class="admin-top-actions"><span class="prototype-tag">Database profile</span><span class="admin-avatar" id="headerAdminAvatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><span class="admin-name" id="headerAdminName">Admin</span>
+                    <div class="admin-top-actions"><span class="admin-avatar" id="headerAdminAvatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><span class="admin-name" id="headerAdminName">Admin</span>
                     </div>
                 </header>
                 <div class="admin-content">

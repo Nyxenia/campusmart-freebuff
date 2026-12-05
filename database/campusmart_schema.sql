@@ -126,6 +126,8 @@ CREATE TABLE `products` (
   `tag` varchar(40) DEFAULT NULL,
   `price_type` varchar(50) NOT NULL DEFAULT 'Fixed Price',
   `image` mediumtext DEFAULT NULL,
+  `image_2` mediumtext DEFAULT NULL,
+  `image_3` mediumtext DEFAULT NULL,
   `status` enum('draft','pending','available','reserved','sold','rejected') NOT NULL DEFAULT 'available',
   `created_at` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
